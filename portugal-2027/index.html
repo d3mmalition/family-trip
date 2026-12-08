@@ -8,9 +8,127 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-  <!-- Leaflet Map CSS -->
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <link rel="stylesheet" href="../assets/style.css" />
+
+  <style>
+    /* Boxed Interactive Transatlantic Flight Map */
+    .flight-map-box {
+      background: #FFFFFF;
+      border: 3px solid var(--azulejo);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(29, 78, 137, 0.14);
+      margin: 0.75rem 0 2.5rem;
+    }
+
+    .flight-map-header {
+      background: var(--azulejo);
+      color: #FFFFFF;
+      padding: 1rem 1.35rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .flight-map-header h3 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.2rem;
+      color: #FFFFFF;
+      margin: 0;
+    }
+
+    .flight-map-subtitle {
+      font-size: 0.82rem;
+      color: rgba(255, 255, 255, 0.85);
+      margin-top: 0.15rem;
+    }
+
+    .route-toggles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .route-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      color: #FFFFFF;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .route-pill:hover,
+    .route-pill.active {
+      background: #FFFFFF;
+      color: var(--azulejo-dark);
+      border-color: #FFFFFF;
+      transform: translateY(-1px);
+    }
+
+    .dot-swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .dot-swatch.opt1 { background: #C85A32; }
+    .dot-swatch.opt2 { background: #1D4E89; }
+
+    .svg-map-stage {
+      background: linear-gradient(180deg, #E6F0FA 0%, #F4F8FC 100%);
+      padding: 1rem;
+      position: relative;
+    }
+
+    .svg-map-stage svg {
+      width: 100%;
+      height: auto;
+      max-height: 330px;
+      display: block;
+    }
+
+    /* Route Path Transitions */
+    .flight-arc {
+      fill: none;
+      stroke-linecap: round;
+      transition: opacity 0.25s ease, stroke-width 0.25s ease;
+    }
+
+    .route-group {
+      transition: opacity 0.25s ease;
+    }
+
+    .route-group.dimmed {
+      opacity: 0.22;
+    }
+
+    .route-group.highlighted .flight-arc {
+      stroke-width: 4.5;
+    }
+
+    .map-caption-bar {
+      background: var(--azulejo-light);
+      border-top: 1px solid #C6DAF1;
+      padding: 0.65rem 1.35rem;
+      font-size: 0.85rem;
+      color: var(--azulejo-dark);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+  </style>
 </head>
 <body>
   <div class="tile-border"></div>
@@ -44,12 +162,14 @@
     <!-- ==================== OUTBOUND FLIGHT OPTIONS ==================== -->
     <div class="section-header">
       <h2>Outbound Flight Options: Jacksonville (JAX) → Lisbon (LIS)</h2>
-      <p>One-way economy pricing shown below (we will pair with our return flight from Porto or Lisbon).</p>
+      <p>Hover over either flight card (or use the map buttons below) to highlight its transatlantic route.</p>
     </div>
 
     <div class="grid-2">
       <!-- OPTION 1: UNITED / LUFTHANSA -->
-      <div class="option-card" id="flight-opt-1">
+      <div class="option-card" id="flight-opt-1"
+           onmouseenter="highlightRoute('opt1')"
+           onmouseleave="resetRoutes()">
         <div>
           <div class="card-top">
             <h3>Option 1: United / Lufthansa (via IAD)</h3>
@@ -74,7 +194,9 @@
       </div>
 
       <!-- OPTION 2: AMERICAN AIRLINES BACKUP -->
-      <div class="option-card alt" id="flight-opt-2">
+      <div class="option-card alt" id="flight-opt-2"
+           onmouseenter="highlightRoute('opt2')"
+           onmouseleave="resetRoutes()">
         <div>
           <div class="card-top">
             <h3>Option 2: American Airlines (via PHL)</h3>
@@ -99,22 +221,106 @@
       </div>
     </div>
 
-    <!-- ==================== VISUAL FLIGHT PATH MINI-MAP ==================== -->
-    <div class="flight-map-card">
+    <!-- ==================== BOXED INTERACTIVE FLIGHT PATH MAP ==================== -->
+    <div class="flight-map-box">
       <div class="flight-map-header">
-        <h3>Transatlantic Flight Path Preview</h3>
-        <div class="map-legend">
-          <div class="legend-item">
-            <span class="legend-line solid"></span>
-            <span>Option 1: United / Lufthansa (JAX → IAD → LIS)</span>
-          </div>
-          <div class="legend-item">
-            <span class="legend-line dashed"></span>
-            <span>Option 2: American (JAX → PHL → LIS)</span>
-          </div>
+        <div>
+          <h3>Transatlantic Flight Path Comparison</h3>
+          <div class="flight-map-subtitle">Hover or tap an option to isolate its connection hub &amp; flight path</div>
+        </div>
+        <div class="route-toggles">
+          <button type="button" class="route-pill" id="pill-opt1"
+                  onmouseenter="highlightRoute('opt1')"
+                  onmouseleave="resetRoutes()"
+                  onclick="toggleRouteLock('opt1')">
+            <span class="dot-swatch opt1"></span> Option 1: United (JAX → IAD → LIS)
+          </button>
+          <button type="button" class="route-pill" id="pill-opt2"
+                  onmouseenter="highlightRoute('opt2')"
+                  onmouseleave="resetRoutes()"
+                  onclick="toggleRouteLock('opt2')">
+            <span class="dot-swatch opt2"></span> Option 2: American (JAX → PHL → LIS)
+          </button>
         </div>
       </div>
-      <div id="flight-map" aria-label="Interactive map showing flight routes from Jacksonville to Lisbon via Washington Dulles and Philadelphia"></div>
+
+      <div class="svg-map-stage">
+        <svg viewBox="0 0 900 320" role="img" aria-label="Map showing flight paths from Jacksonville to Lisbon via Washington Dulles and Philadelphia">
+          <defs>
+            <pattern id="oceanGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#DCE8F5" stroke-width="1"/>
+            </pattern>
+          </defs>
+
+          <!-- Subtle Nautical Grid -->
+          <rect width="900" height="320" fill="url(#oceanGrid)" rx="8" />
+
+          <!-- Stylized US East Coast Silhouette -->
+          <path d="M 0,40 L 295,40 L 285,75 L 265,105 L 245,130 L 225,155 L 200,185 L 180,220 L 172,265 L 160,295 L 145,275 L 140,235 L 110,230 L 60,245 L 0,255 Z"
+                fill="#E3DFD7" stroke="#C7C1B5" stroke-width="1.5" />
+
+          <!-- Stylized Iberian Peninsula (Portugal & Spain) Silhouette -->
+          <path d="M 745,115 L 820,105 L 865,120 L 875,160 L 845,205 L 795,225 L 755,215 L 742,185 L 738,145 Z"
+                fill="#E3DFD7" stroke="#C7C1B5" stroke-width="1.5" />
+          <!-- Portugal Highlight Strip -->
+          <path d="M 745,122 L 768,122 L 766,212 L 744,210 L 738,165 Z"
+                fill="#D6CFC2" stroke="#B8B0A0" stroke-width="1" />
+
+          <!-- Atlantic Ocean Label -->
+          <text x="470" y="255" text-anchor="middle" fill="#8FAAC7" font-family="Playfair Display, Georgia, serif" font-style="italic" font-size="18" letter-spacing="3">
+            NORTH ATLANTIC OCEAN
+          </text>
+
+          <!-- ==================== OPTION 2 ROUTE: JAX -> PHL -> LIS (BLUE) ==================== -->
+          <g id="group-opt2" class="route-group">
+            <!-- JAX to PHL -->
+            <path class="flight-arc" d="M 162,225 Q 190,165 245,122" stroke="#1D4E89" stroke-width="3" stroke-dasharray="6,5" />
+            <!-- PHL to LIS -->
+            <path class="flight-arc" d="M 245,122 Q 495,22 745,168" stroke="#1D4E89" stroke-width="3" stroke-dasharray="6,5" />
+
+            <!-- PHL Hub Marker & Label -->
+            <circle cx="245" cy="122" r="6" fill="#1D4E89" stroke="#FFFFFF" stroke-width="2" />
+            <rect x="255" y="102" width="138" height="24" rx="6" fill="#1D4E89" />
+            <text x="324" y="118" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="11" font-weight="700">
+              PHL • 36m Layover
+            </text>
+          </g>
+
+          <!-- ==================== OPTION 1 ROUTE: JAX -> IAD -> LIS (TERRACOTTA) ==================== -->
+          <g id="group-opt1" class="route-group">
+            <!-- JAX to IAD -->
+            <path class="flight-arc" d="M 162,225 Q 185,180 226,144" stroke="#C85A32" stroke-width="3.5" />
+            <!-- IAD to LIS -->
+            <path class="flight-arc" d="M 226,144 Q 485,48 745,168" stroke="#C85A32" stroke-width="3.5" />
+
+            <!-- IAD Hub Marker & Label -->
+            <circle cx="226" cy="144" r="6.5" fill="#C85A32" stroke="#FFFFFF" stroke-width="2" />
+            <rect x="236" y="142" width="144" height="24" rx="6" fill="#C85A32" />
+            <text x="308" y="158" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="11" font-weight="700">
+              IAD • 1h 9m Layover
+            </text>
+          </g>
+
+          <!-- ==================== ORIGIN: JACKSONVILLE (JAX) ==================== -->
+          <circle cx="162" cy="225" r="7" fill="#13355E" stroke="#FFFFFF" stroke-width="2.5" />
+          <rect x="34" y="213" width="118" height="26" rx="6" fill="#13355E" />
+          <text x="93" y="230" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="11.5" font-weight="700">
+            JAX • Jacksonville
+          </text>
+
+          <!-- ==================== DESTINATION: LISBON (LIS) ==================== -->
+          <circle cx="745" cy="168" r="7.5" fill="#C85A32" stroke="#FFFFFF" stroke-width="2.5" />
+          <rect x="758" y="155" width="106" height="26" rx="6" fill="#13355E" />
+          <text x="811" y="172" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="11.5" font-weight="700">
+            LIS • Lisbon
+          </text>
+        </svg>
+      </div>
+
+      <div class="map-caption-bar" id="map-status-text">
+        <span><strong>Showing Both Routes:</strong> Solid Terracotta = United/Lufthansa (IAD) • Dashed Blue = American (PHL)</span>
+        <span>Total Flight Time: ~9 hr 45 min</span>
+      </div>
     </div>
 
     <!-- ==================== TRAIN OPTIONS ==================== -->
@@ -189,12 +395,50 @@
         </ul>
       </div>
     </div>
+
+    <!-- ==================== VISAS, ENTRY & EMERGENCY ==================== -->
+    <div class="section-header">
+      <h2>Passports, Entry Rules &amp; Emergency Info</h2>
+      <p>Important entry requirements for US &amp; UK passport holders plus our shared trip folder.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-top">
+          <h3>US &amp; UK Passport Entry Rules</h3>
+          <span class="tag">No Visa Needed</span>
+        </div>
+        <ul class="clean-list" style="margin-bottom: 1rem;">
+          <li><strong>Passport Validity:</strong> Both US and UK passports must be valid for at least <strong>3 months beyond our departure date</strong> from Europe (and issued within the last 10 years).</li>
+          <li><strong>EES Border Check (Active):</strong> Portugal uses the EU's digital Entry/Exit System—expect a quick photo &amp; fingerprint scan at passport control instead of a manual stamp. Allow extra time at LIS airport.</li>
+          <li><strong>ETIAS Pre-Travel Check:</strong> Not yet active for applications, though the EU plans to launch it in 2027 (~€20 online; free under 18 &amp; over 70). We will check the official portal 1–2 months before flying.</li>
+        </ul>
+        <div class="card-actions">
+          <a href="https://travel-europe.europa.eu/etias" class="btn outline" target="_blank" rel="noopener">Official EU ETIAS Status →</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <h3>Emergency &amp; Shared Trip Folder</h3>
+          <span class="tag terracotta">Save Offline</span>
+        </div>
+        <ul class="clean-list" style="margin-bottom: 1rem;">
+          <li><strong>Portugal Emergency Number:</strong> Call <strong>112</strong> (Police, Fire, and Ambulance—English operators available).</li>
+          <li><strong>U.S. Embassy (Lisbon):</strong> Av. das Forças Armadas • Phone: <code>+351 21-727-3300</code></li>
+          <li><strong>UK Embassy (Lisbon):</strong> Rua de São Bernardo 33 • Phone: <code>+351 21-392-4000</code></li>
+          <li><strong>Shared Drive Folder:</strong> Upload passport scans, travel insurance, and private Airbnb/hotel booking codes here rather than on the public site.</li>
+        </ul>
+        <div class="card-actions">
+          <a href="#" class="btn" target="_blank" rel="noopener">Open Shared Google Drive Folder (TBD) →</a>
+        </div>
+      </div>
+    </div>
+
   </main>
 
   <footer>Portugal 2027 • Family Trip Hub</footer>
 
-  <!-- Leaflet Map JS -->
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script>
     // Dinner Shortlist Toggle
     function togglePick(cardId, btn) {
@@ -203,6 +447,51 @@
       btn.classList.toggle('picked', isPicked);
       btn.textContent = isPicked ? '♥ Shortlisted' : '♡ Shortlist';
       localStorage.setItem(cardId, isPicked ? '1' : '0');
+    }
+
+    // Interactive Flight Route Hover / Tap Controls
+    let lockedRoute = null;
+
+    function applyRouteState(activeOpt) {
+      const g1 = document.getElementById('group-opt1');
+      const g2 = document.getElementById('group-opt2');
+      const p1 = document.getElementById('pill-opt1');
+      const p2 = document.getElementById('pill-opt2');
+      const status = document.getElementById('map-status-text');
+
+      if (!activeOpt) {
+        g1.classList.remove('dimmed', 'highlighted');
+        g2.classList.remove('dimmed', 'highlighted');
+        p1.classList.remove('active');
+        p2.classList.remove('active');
+        status.innerHTML = '<span><strong>Showing Both Routes:</strong> Solid Terracotta = United/Lufthansa (IAD) • Dashed Blue = American (PHL)</span><span>Total Flight Time: ~9 hr 45 min</span>';
+        return;
+      }
+
+      if (activeOpt === 'opt1') {
+        g1.classList.add('highlighted'); g1.classList.remove('dimmed');
+        g2.classList.add('dimmed'); g2.classList.remove('highlighted');
+        p1.classList.add('active'); p2.classList.remove('active');
+        status.innerHTML = '<span><strong>Option 1 (United / Lufthansa):</strong> Departs JAX 7:26 PM → 1 hr 9 min layover in Washington Dulles (IAD) → Arrives LIS 10:20 AM⁺¹</span><span>9 hr 54 min</span>';
+      } else {
+        g2.classList.add('highlighted'); g2.classList.remove('dimmed');
+        g1.classList.add('dimmed'); g1.classList.remove('highlighted');
+        p2.classList.add('active'); p1.classList.remove('active');
+        status.innerHTML = '<span><strong>Option 2 (American Airlines):</strong> Departs JAX 6:12 PM → Tight 36 min layover in Philadelphia (PHL) → Arrives LIS 8:55 AM⁺¹</span><span>9 hr 43 min</span>';
+      }
+    }
+
+    function highlightRoute(opt) {
+      if (!lockedRoute) applyRouteState(opt);
+    }
+
+    function resetRoutes() {
+      if (!lockedRoute) applyRouteState(null);
+    }
+
+    function toggleRouteLock(opt) {
+      lockedRoute = (lockedRoute === opt) ? null : opt;
+      applyRouteState(lockedRoute);
     }
 
     window.addEventListener('DOMContentLoaded', () => {
@@ -216,73 +505,6 @@
           }
         }
       });
-
-      // Initialize Transatlantic Flight Map
-      const map = L.map('flight-map', {
-        scrollWheelZoom: false,
-        attributionControl: false
-      });
-
-      L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-        maxZoom: 10
-      }).addTo(map);
-
-      // Airport Coordinates
-      const airports = {
-        JAX: { coords: [30.4941, -81.6879], label: 'JAX • Jacksonville', info: 'Departure: 7:26 PM (United) or 6:12 PM (AA)' },
-        IAD: { coords: [38.9531, -77.4565], label: 'IAD • Washington Dulles', info: 'Option 1 Layover: 1 hr 9 min (United/Lufthansa)' },
-        PHL: { coords: [39.8729, -75.2437], label: 'PHL • Philadelphia', info: 'Option 2 Layover: 36 min (American Airlines)' },
-        LIS: { coords: [38.7742, -9.1342],  label: 'LIS • Lisbon', info: 'Arrival: 10:20 AM⁺¹ (United) or 8:55 AM⁺¹ (AA)', dest: true }
-      };
-
-      // Helper to generate a smooth curved arc between two coordinates
-      function buildArc(start, end, curveHeight = 7) {
-        const points = [];
-        const steps = 60;
-        for (let i = 0; i <= steps; i++) {
-          const t = i / steps;
-          const lat = start[0] + (end[0] - start[0]) * t + Math.sin(Math.PI * t) * curveHeight;
-          const lng = start[1] + (end[1] - start[1]) * t;
-          points.push([lat, lng]);
-        }
-        return points;
-      }
-
-      // Draw Option 2 Backup Route (JAX -> PHL -> LIS) in dashed slate
-      L.polyline(buildArc(airports.JAX.coords, airports.PHL.coords, 1.5), {
-        color: '#64748B', weight: 2.5, dashArray: '6, 6', opacity: 0.75
-      }).addTo(map);
-      L.polyline(buildArc(airports.PHL.coords, airports.LIS.coords, 8.5), {
-        color: '#64748B', weight: 2.5, dashArray: '6, 6', opacity: 0.75
-      }).addTo(map);
-
-      // Draw Option 1 Primary Route (JAX -> IAD -> LIS) in bold terracotta
-      L.polyline(buildArc(airports.JAX.coords, airports.IAD.coords, 1.2), {
-        color: '#C85A32', weight: 3.5, opacity: 0.95
-      }).addTo(map);
-      L.polyline(buildArc(airports.IAD.coords, airports.LIS.coords, 7.2), {
-        color: '#C85A32', weight: 3.5, opacity: 0.95
-      }).addTo(map);
-
-      // Add clickable airport badges
-      Object.keys(airports).forEach(code => {
-        const ap = airports[code];
-        const icon = L.divIcon({
-          className: '',
-          html: `<div class="airport-pin ${ap.dest ? 'dest' : ''}">${code}</div>`,
-          iconSize: [42, 22],
-          iconAnchor: [21, 11]
-        });
-        L.marker(ap.coords, { icon })
-          .addTo(map)
-          .bindPopup(`<strong>${ap.label}</strong><br>${ap.info}`);
-      });
-
-      // Fit map cleanly to show Florida, East Coast hubs, and Portugal
-      map.fitBounds([
-        [28.0, -84.0],
-        [45.0, -7.0]
-      ], { padding: [24, 24] });
     });
   </script>
 </body>
