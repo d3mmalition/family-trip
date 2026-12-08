@@ -45,11 +45,7 @@
       margin-top: 0.15rem;
     }
 
-    .route-toggles {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
+    .route-toggles { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 
     .route-pill {
       display: inline-flex;
@@ -67,45 +63,26 @@
       transition: all 0.2s ease;
     }
 
-    .route-pill:hover,
-    .route-pill.active {
+    .route-pill:hover, .route-pill.active {
       background: #FFFFFF;
       color: var(--azulejo-dark);
       border-color: #FFFFFF;
       transform: translateY(-1px);
     }
 
-    .dot-swatch {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      display: inline-block;
-    }
-
-    .dot-swatch.opt1 { background: #C85A32; }
-    .dot-swatch.opt2 { background: #1D4E89; }
+    .dot-swatch { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+    .dot-swatch.out { background: #C85A32; }
+    .dot-swatch.ret { background: #1D4E89; }
 
     .svg-map-stage {
       background: linear-gradient(180deg, #E6F0FA 0%, #F4F8FC 100%);
       padding: 1rem;
-      position: relative;
     }
 
-    .svg-map-stage svg {
-      width: 100%;
-      height: auto;
-      max-height: 330px;
-      display: block;
-    }
-
-    .flight-arc {
-      fill: none;
-      stroke-linecap: round;
-      transition: opacity 0.25s ease, stroke-width 0.25s ease;
-    }
-
+    .svg-map-stage svg { width: 100%; height: auto; max-height: 320px; display: block; }
+    .flight-arc { fill: none; stroke-linecap: round; transition: opacity 0.25s ease, stroke-width 0.25s ease; }
     .route-group { transition: opacity 0.25s ease; }
-    .route-group.dimmed { opacity: 0.22; }
+    .route-group.dimmed { opacity: 0.2; }
     .route-group.highlighted .flight-arc { stroke-width: 4.5; }
 
     .map-caption-bar {
@@ -125,16 +102,16 @@
   <div class="tile-border"></div>
 
   <header class="hero">
-    <div class="hero-badge">Portugal • March 2027</div>
-    <h1>Lisbon &amp; Porto</h1>
-    <p>Target Window: March 10–21 • Jacksonville (JAX) → Lisbon (LIS) → Porto (OPO)</p>
+    <div class="hero-badge">Portugal • March 11–20/21, 2027</div>
+    <h1>Porto &amp; Lisbon</h1>
+    <p>Jacksonville (JAX) → Porto (OPO) → High-Speed Train → Lisbon (LIS) → Jacksonville (JAX)</p>
   </header>
 
   <nav class="tab-bar">
     <a href="../index.html" class="tab-link home-pill">← All Trips</a>
     <a href="index.html" class="tab-link active">1. Flights, Train &amp; Prep</a>
-    <a href="lisbon.html" class="tab-link">2. Lisbon Options</a>
-    <a href="porto.html" class="tab-link">3. Porto Options</a>
+    <a href="porto.html" class="tab-link">2. Porto (Days 1–5)</a>
+    <a href="lisbon.html" class="tab-link">3. Lisbon (Days 6–10)</a>
   </nav>
 
   <main class="container">
@@ -144,74 +121,94 @@
         <span style="font-size: 0.9rem; color: var(--text-muted);">Tap <strong>"♡ Shortlist"</strong> on your favorites—your summary updates automatically at the bottom.</span>
       </div>
       <div class="decision-pills">
-        <span class="pill">1. Pick Outbound Flight</span>
-        <span class="pill">2. Vote on Stays</span>
-        <span class="pill">3. Pick Train Time</span>
+        <span class="pill">1. Outbound to Porto</span>
+        <span class="pill">2. Porto → Lisbon Train</span>
+        <span class="pill">3. Return from Lisbon</span>
       </div>
     </div>
 
-    <!-- ==================== OUTBOUND FLIGHT OPTIONS ==================== -->
+    <!-- ==================== 1. OUTBOUND FLIGHTS: JAX -> PORTO (OPO) ==================== -->
     <div class="section-header">
-      <h2>Outbound Flight Options: Jacksonville (JAX) → Lisbon (LIS)</h2>
-      <p>Hover over either flight card (or use the map buttons below) to highlight its transatlantic route.</p>
+      <h2>Outbound Flights: Jacksonville (JAX) → Porto (OPO) • Thu, Mar 11</h2>
+      <p>All three options connect via <strong>Newark (EWR)</strong> and arrive in Porto at <strong>9:30 AM⁺¹</strong>. Compare layover styles below.</p>
     </div>
 
-    <div class="grid-2">
-      <!-- OPTION 1: UNITED / LUFTHANSA -->
-      <div class="option-card" id="flight-opt-1"
-           data-category="flights"
-           data-label="United / Lufthansa via IAD (7:26 PM – 10:20 AM⁺¹ • $611–$731)"
-           onmouseenter="highlightRoute('opt1')"
+    <div class="grid-3">
+      <!-- OUTBOUND OPTION 1: 3:30 PM (FASTEST / BEST) -->
+      <div class="option-card" id="out-opt-1"
+           data-category="outbound"
+           data-label="Opt 1: United/Lufthansa 3:30 PM – 9:30 AM⁺¹ (3h 54m EWR • $389)"
+           onmouseenter="highlightRoute('out')"
            onmouseleave="resetRoutes()">
         <div>
           <div class="card-top">
-            <h3>Option 1: United / Lufthansa (via IAD)</h3>
-            <span class="tag">Top Contender</span>
+            <h3>Option 1: 3:30 PM Departure</h3>
+            <span class="tag">Best Overall</span>
           </div>
-          <div class="option-meta">7:26 PM – 10:20 AM⁺¹ (9 hr 54 min) • $611–$731</div>
+          <div class="option-meta">3:30 PM – 9:30 AM⁺¹ (13 hr) • From $389</div>
           <div class="feature-pills">
-            <span class="feature-pill">1 Stop: 1 hr 9 min IAD</span>
-            <span class="feature-pill">Runs Mar 10, 11 &amp; 12</span>
+            <span class="feature-pill">3 hr 54 min in EWR</span>
+            <span class="feature-pill">UA 2673 → UA 144</span>
           </div>
           <p class="card-body-text">
-            Overnight connection through <strong>Washington Dulles (IAD)</strong> with a comfortable 69-minute layover. <strong>Date flexibility:</strong> This exact flight schedule runs on <strong>March 10, 11, and 12</strong> at the same time if we want to shift our departure day.
+            Shortest total travel time with a comfortable <strong>3 hr 54 min layover in Newark (EWR)</strong>—plenty of buffer for dinner at the terminal with the kids without an all-day airport wait.
           </p>
-          <ul class="clean-list" style="margin-bottom: 1rem;">
-            <li><strong>Basic Economy ($611):</strong> 1 free carry-on; seat selection &amp; 1st checked bag ($90) cost extra.</li>
-            <li><strong>Standard Economy ($731):</strong> Includes <strong>free seat selection</strong>, <strong>1st checked bag free</strong>, and free ticket changes (best value if checking a bag or sitting together).</li>
-          </ul>
         </div>
         <div class="card-actions">
-          <button class="vote-btn" style="width: 100%;" onclick="togglePick('flight-opt-1', this)">♡ Shortlist Option 1</button>
+          <a href="https://www.google.com/travel/flights/booking?tfs=CBwQAhpoEgoyMDI3LTAzLTExIiAKA0pBWBIKMjAyNy0wMy0xMRoDRVdSKgJVQTIEMjY3MyIfCgNFV1ISCjIwMjctMDMtMTEaA09QTyoCVUEyAzE0NCgBagcIARIDSkFYcgwIAxIIL20vMHBtbjdAAUgBcAGCAQsI____________AZgBAg&tfu=CnRDalJJZERKM1NtNTFTbXMyUnpSQlFWUkphVUZDUnkwdExTMHRMUzB0TFMxNWJHcHpOVUZCUVVGQlIzTlpZV05KUkdsbGQwVkJFZ3hWUVRJMk56TjhWVUV4TkRRYUN3aUN1UUlRQWhvRFZWTkVPQnh3Z3JrQxICCAAiAA&hl=en&gl=us&curr=USD" class="btn outline" target="_blank" rel="noopener">Book Flight →</a>
+          <button class="vote-btn" onclick="togglePick('out-opt-1', this)">♡ Shortlist</button>
         </div>
       </div>
 
-      <!-- OPTION 2: AMERICAN AIRLINES BACKUP -->
-      <div class="option-card alt" id="flight-opt-2"
-           data-category="flights"
-           data-label="American Airlines via PHL (6:12 PM – 8:55 AM⁺¹ • $412)"
-           onmouseenter="highlightRoute('opt2')"
+      <!-- OUTBOUND OPTION 2: 10:09 AM (9 HR LAYOVER TO EXPLORE/TIRE KIDS OUT) -->
+      <div class="option-card alt" id="out-opt-2"
+           data-category="outbound"
+           data-label="Opt 2: United 10:09 AM – 9:30 AM⁺¹ (9h 16m EWR • $389/$509)"
+           onmouseenter="highlightRoute('out')"
            onmouseleave="resetRoutes()">
         <div>
           <div class="card-top">
-            <h3>Option 2: American Airlines (via PHL)</h3>
-            <span class="tag terracotta">Backup Option</span>
+            <h3>Option 2: 10:09 AM Departure</h3>
+            <span class="tag terracotta">9h Layover Option</span>
           </div>
-          <div class="option-meta">6:12 PM – 8:55 AM⁺¹ (9 hr 43 min) • From $412</div>
+          <div class="option-meta">10:09 AM – 9:30 AM⁺¹ (18 hr 21 min) • $389–$509</div>
           <div class="feature-pills">
-            <span class="feature-pill">1 Stop: 36 min PHL</span>
-            <span class="feature-pill">Lowest Fare</span>
+            <span class="feature-pill">9 hr 16 min in EWR</span>
+            <span class="feature-pill">UA 1144 → UA 144</span>
           </div>
           <p class="card-body-text">
-            Cheapest one-way option connecting through <strong>Philadelphia (PHL)</strong> and landing earlier in Lisbon (8:55 AM), giving us an extra ~90 minutes on Day 1.
+            Lands in Newark at 12:29 PM with a <strong>9 hr 16 min layover</strong> before the 9:45 PM flight to Porto—gives us an afternoon to leave the airport, grab food, and tire the kids out before the overnight flight. <em>($389 Basic / $509 Economy w/ checked bag &amp; seats).</em>
           </p>
-          <ul class="clean-list" style="margin-bottom: 1rem;">
-            <li><strong>Pros:</strong> Saves ~$200–$319 per person over United; earliest arrival into Lisbon.</li>
-            <li><strong>Watchout:</strong> Very tight <strong>36-minute layover in PHL</strong>—little buffer if the JAX flight is delayed, and check bag/seat fees before booking.</li>
-          </ul>
         </div>
         <div class="card-actions">
-          <button class="vote-btn" style="width: 100%;" onclick="togglePick('flight-opt-2', this)">♡ Shortlist Option 2</button>
+          <a href="https://www.google.com/travel/flights/booking?tfs=CBwQAhpoEgoyMDI3LTAzLTExIiAKA0pBWBIKMjAyNy0wMy0xMRoDRVdSKgJVQTIEMTE0NCIfCgNFV1ISCjIwMjctMDMtMTEaA09QTyoCVUEyAzE0NCgBagcIARIDSkFYcgwIAxIIL20vMHBtbjdAAUgBcAGCAQsI____________AZgBAg&tfu=CnRDalJJY21FdE5XZ3lNa1ZTUVhkQlFVdGFaR2RDUnkwdExTMHRMUzB0ZVd4dk1pMXVNVUZCUVVGQlIzTlpZV1ZyUWs5clkxVkJFZ3hWUVRFeE5EUjhWVUV4TkRRYUN3ajByd0lRQWhvRFZWTkVPQnh3OUs4QxICCAAiAA&hl=en&gl=us&curr=USD" class="btn outline" target="_blank" rel="noopener">Book Flight →</a>
+          <button class="vote-btn" onclick="togglePick('out-opt-2', this)">♡ Shortlist</button>
+        </div>
+      </div>
+
+      <!-- OUTBOUND OPTION 3: 6:24 AM (13 HR LAYOVER) -->
+      <div class="option-card" id="out-opt-3"
+           data-category="outbound"
+           data-label="Opt 3: United 6:24 AM – 9:30 AM⁺¹ (12h 58m EWR • $401/$523)"
+           onmouseenter="highlightRoute('out')"
+           onmouseleave="resetRoutes()">
+        <div>
+          <div class="card-top">
+            <h3>Option 3: 6:24 AM Departure</h3>
+            <span class="tag">Full NYC Day</span>
+          </div>
+          <div class="option-meta">6:24 AM – 9:30 AM⁺¹ (22 hr 06 min) • $401–$523</div>
+          <div class="feature-pills">
+            <span class="feature-pill">12 hr 58 min in EWR</span>
+            <span class="feature-pill">Early Wake-Up</span>
+          </div>
+          <p class="card-body-text">
+            Early morning departure out of JAX with nearly <strong>13 hours in Newark/NYC</strong> before the 9:45 PM transatlantic leg. Very long travel day with young kids unless we specifically want a full day in NY/NJ.
+          </p>
+        </div>
+        <div class="card-actions">
+          <a href="https://www.google.com/travel/flights?q=Flights%20to%20OPO%20from%20JAX%20on%202027-03-11%20oneway" class="btn outline" target="_blank" rel="noopener">View on Google →</a>
+          <button class="vote-btn" onclick="togglePick('out-opt-3', this)">♡ Shortlist</button>
         </div>
       </div>
     </div>
@@ -220,88 +217,104 @@
     <div class="flight-map-box">
       <div class="flight-map-header">
         <div>
-          <h3>Transatlantic Flight Path Comparison</h3>
-          <div class="flight-map-subtitle">Hover or tap an option to isolate its connection hub &amp; flight path</div>
+          <h3>Open-Jaw Flight Loop: JAX → Porto &amp; Lisbon → JAX</h3>
+          <div class="flight-map-subtitle">Hover or tap below to highlight our outbound path into Porto vs. return hubs from Lisbon</div>
         </div>
         <div class="route-toggles">
-          <button type="button" class="route-pill" id="pill-opt1"
-                  onmouseenter="highlightRoute('opt1')"
+          <button type="button" class="route-pill" id="pill-out"
+                  onmouseenter="highlightRoute('out')"
                   onmouseleave="resetRoutes()"
-                  onclick="toggleRouteLock('opt1')">
-            <span class="dot-swatch opt1"></span> Option 1: United (JAX → IAD → LIS)
+                  onclick="toggleRouteLock('out')">
+            <span class="dot-swatch out"></span> Outbound: JAX → EWR → Porto (OPO)
           </button>
-          <button type="button" class="route-pill" id="pill-opt2"
-                  onmouseenter="highlightRoute('opt2')"
+          <button type="button" class="route-pill" id="pill-ret"
+                  onmouseenter="highlightRoute('ret')"
                   onmouseleave="resetRoutes()"
-                  onclick="toggleRouteLock('opt2')">
-            <span class="dot-swatch opt2"></span> Option 2: American (JAX → PHL → LIS)
+                  onclick="toggleRouteLock('ret')">
+            <span class="dot-swatch ret"></span> Return: Lisbon (LIS) → BOS / EWR → JAX
           </button>
         </div>
       </div>
 
       <div class="svg-map-stage">
-        <svg viewBox="0 0 900 320" role="img" aria-label="Map showing flight paths from Jacksonville to Lisbon via Washington Dulles and Philadelphia">
+        <svg viewBox="0 0 900 320" role="img" aria-label="Map showing open-jaw flight loop from Jacksonville to Porto and returning from Lisbon to Jacksonville">
           <defs>
             <pattern id="oceanGrid" width="40" height="40" patternUnits="userSpaceOnUse">
               <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#DCE8F5" stroke-width="1"/>
             </pattern>
           </defs>
           <rect width="900" height="320" fill="url(#oceanGrid)" rx="8" />
-          <path d="M 0,40 L 295,40 L 285,75 L 265,105 L 245,130 L 225,155 L 200,185 L 180,220 L 172,265 L 160,295 L 145,275 L 140,235 L 110,230 L 60,245 L 0,255 Z"
+          <!-- US East Coast -->
+          <path d="M 0,30 L 305,30 L 295,65 L 275,95 L 250,125 L 230,155 L 200,185 L 180,220 L 172,265 L 160,295 L 145,275 L 140,235 L 110,230 L 60,245 L 0,255 Z"
                 fill="#E3DFD7" stroke="#C7C1B5" stroke-width="1.5" />
-          <path d="M 745,115 L 820,105 L 865,120 L 875,160 L 845,205 L 795,225 L 755,215 L 742,185 L 738,145 Z"
+          <!-- Iberian Peninsula -->
+          <path d="M 745,105 L 825,95 L 870,115 L 880,165 L 845,215 L 795,235 L 755,225 L 742,190 L 738,140 Z"
                 fill="#E3DFD7" stroke="#C7C1B5" stroke-width="1.5" />
-          <path d="M 745,122 L 768,122 L 766,212 L 744,210 L 738,165 Z"
+          <!-- Portugal Strip -->
+          <path d="M 745,112 L 770,112 L 766,220 L 744,218 L 738,165 Z"
                 fill="#D6CFC2" stroke="#B8B0A0" stroke-width="1" />
-          <text x="470" y="255" text-anchor="middle" fill="#8FAAC7" font-family="Playfair Display, Georgia, serif" font-style="italic" font-size="18" letter-spacing="3">
+
+          <text x="475" y="265" text-anchor="middle" fill="#8FAAC7" font-family="Playfair Display, Georgia, serif" font-style="italic" font-size="18" letter-spacing="3">
             NORTH ATLANTIC OCEAN
           </text>
 
-          <g id="group-opt2" class="route-group">
-            <path class="flight-arc" d="M 162,225 Q 190,165 245,122" stroke="#1D4E89" stroke-width="3" stroke-dasharray="6,5" />
-            <path class="flight-arc" d="M 245,122 Q 495,22 745,168" stroke="#1D4E89" stroke-width="3" stroke-dasharray="6,5" />
-            <circle cx="245" cy="122" r="6" fill="#1D4E89" stroke="#FFFFFF" stroke-width="2" />
-            <rect x="255" y="102" width="138" height="24" rx="6" fill="#1D4E89" />
-            <text x="324" y="118" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="11" font-weight="700">
-              PHL • 36m Layover
+          <!-- RETURN ROUTES: LIS -> BOS/EWR -> JAX (BLUE) -->
+          <g id="group-ret" class="route-group">
+            <path class="flight-arc" d="M 746,192 Q 510,95 278,86" stroke="#1D4E89" stroke-width="3" stroke-dasharray="6,5" />
+            <path class="flight-arc" d="M 278,86 Q 210,150 162,232" stroke="#1D4E89" stroke-width="3" stroke-dasharray="6,5" />
+            <circle cx="278" cy="86" r="6" fill="#1D4E89" stroke="#FFFFFF" stroke-width="2" />
+            <rect x="288" y="68" width="128" height="23" rx="6" fill="#1D4E89" />
+            <text x="352" y="83" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="11" font-weight="700">
+              BOS • Return Hub
             </text>
           </g>
 
-          <g id="group-opt1" class="route-group">
-            <path class="flight-arc" d="M 162,225 Q 185,180 226,144" stroke="#C85A32" stroke-width="3.5" />
-            <path class="flight-arc" d="M 226,144 Q 485,48 745,168" stroke="#C85A32" stroke-width="3.5" />
-            <circle cx="226" cy="144" r="6.5" fill="#C85A32" stroke="#FFFFFF" stroke-width="2" />
-            <rect x="236" y="142" width="144" height="24" rx="6" fill="#C85A32" />
-            <text x="308" y="158" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="11" font-weight="700">
-              IAD • 1h 9m Layover
+          <!-- OUTBOUND ROUTE: JAX -> EWR -> OPO (TERRACOTTA) -->
+          <g id="group-out" class="route-group">
+            <path class="flight-arc" d="M 162,232 Q 195,165 252,115" stroke="#C85A32" stroke-width="3.5" />
+            <path class="flight-arc" d="M 252,115 Q 495,25 748,132" stroke="#C85A32" stroke-width="3.5" />
+            <circle cx="252" cy="115" r="6.5" fill="#C85A32" stroke="#FFFFFF" stroke-width="2" />
+            <rect x="262" y="112" width="136" height="23" rx="6" fill="#C85A32" />
+            <text x="330" y="127" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="11" font-weight="700">
+              EWR • Newark Hub
             </text>
           </g>
 
-          <circle cx="162" cy="225" r="7" fill="#13355E" stroke="#FFFFFF" stroke-width="2.5" />
-          <rect x="34" y="213" width="118" height="26" rx="6" fill="#13355E" />
-          <text x="93" y="230" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="11.5" font-weight="700">
+          <!-- PORTO -> LISBON TRAIN LINE -->
+          <line x1="748" y1="132" x2="746" y2="192" stroke="#2E6F40" stroke-width="3.5" />
+
+          <!-- PINS -->
+          <circle cx="162" cy="232" r="7" fill="#13355E" stroke="#FFFFFF" stroke-width="2.5" />
+          <rect x="34" y="220" width="118" height="25" rx="6" fill="#13355E" />
+          <text x="93" y="236" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="11.5" font-weight="700">
             JAX • Jacksonville
           </text>
 
-          <circle cx="745" cy="168" r="7.5" fill="#C85A32" stroke="#FFFFFF" stroke-width="2.5" />
-          <rect x="758" y="155" width="106" height="26" rx="6" fill="#13355E" />
-          <text x="811" y="172" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="11.5" font-weight="700">
-            LIS • Lisbon
+          <circle cx="748" cy="132" r="7" fill="#C85A32" stroke="#FFFFFF" stroke-width="2.5" />
+          <rect x="760" y="118" width="110" height="24" rx="6" fill="#C85A32" />
+          <text x="815" y="134" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="11" font-weight="700">
+            OPO • Porto (Start)
+          </text>
+
+          <circle cx="746" cy="192" r="7" fill="#1D4E89" stroke="#FFFFFF" stroke-width="2.5" />
+          <rect x="760" y="180" width="112" height="24" rx="6" fill="#1D4E89" />
+          <text x="816" y="196" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="11" font-weight="700">
+            LIS • Lisbon (End)
           </text>
         </svg>
       </div>
 
       <div class="map-caption-bar" id="map-status-text">
-        <span><strong>Showing Both Routes:</strong> Solid Terracotta = United/Lufthansa (IAD) • Dashed Blue = American (PHL)</span>
-        <span>Total Flight Time: ~9 hr 45 min</span>
+        <span><strong>Full Trip Loop:</strong> Fly into Porto (OPO) → Train South (~3h) → Fly home from Lisbon (LIS)</span>
+        <span>Zero backtracking!</span>
       </div>
     </div>
 
-    <!-- ==================== KID-FRIENDLY TRAIN CAROUSEL (8:00 AM+) ==================== -->
+    <!-- ==================== 2. TRAIN CAROUSEL: PORTO -> LISBON ==================== -->
     <div class="section-header" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1rem;">
       <div>
-        <h2>Lisbon → Porto Train Carousel (Starting 8:00 AM)</h2>
-        <p>Scroll or use the arrows to browse direct trains from <strong>Santa Apolónia</strong> (Oriente +9 min) to <strong>Porto Campanhã</strong>. <em>Book on <strong>cp.pt</strong> (~$28–$38; kids under 4 free, ages 4–12 50% off).</em></p>
+        <h2>Mid-Trip Train: Porto Campanhã → Lisbon (Starting 8:36 AM)</h2>
+        <p>Scroll or use the arrows to browse direct trains to <strong>Lisbon Oriente</strong> or <strong>Santa Apolónia</strong> (+8 min). <em>Book directly on <strong>cp.pt</strong> (~$28–$38; kids under 4 free, ages 4–12 50% off).</em></p>
       </div>
       <div class="carousel-controls">
         <button type="button" class="carousel-btn" onclick="scrollTrainCarousel(-320)" aria-label="Scroll left">‹</button>
@@ -312,120 +325,213 @@
     <div class="carousel-wrapper">
       <div class="train-carousel" id="train-carousel">
 
-        <!-- 8:00 AM -->
-        <div class="option-card" id="train-800" data-category="trains" data-label="8:00 AM – 11:05 AM (Alfa Pendular #141)">
+        <!-- 8:36 AM -->
+        <div class="option-card" id="train-836" data-category="trains" data-label="8:36 AM – 12:00 PM (Intercity #730)">
           <div>
             <div class="card-top">
-              <h3>8:00 AM • AP #141</h3>
-              <span class="tag">Earliest Pick</span>
+              <h3>8:36 AM • IC #730</h3>
+              <span class="tag">Earliest Kid-Friendly</span>
             </div>
-            <div class="option-meta">8:00 AM – 11:05 AM (3 hr 05 min)</div>
-            <div class="feature-pills">
-              <span class="feature-pill">High-Speed</span>
-              <span class="feature-pill">Oriente 8:09 AM</span>
-            </div>
-            <p class="card-body-text">Doable morning wake-up with kids; arrives in Porto at 11:05 AM in time to drop bags and grab an early riverside lunch.</p>
-          </div>
-          <div class="card-actions">
-            <button class="vote-btn" style="width: 100%;" onclick="togglePick('train-800', this)">♡ Shortlist 8:00 AM</button>
-          </div>
-        </div>
-
-        <!-- 9:00 AM -->
-        <div class="option-card" id="train-900" data-category="trains" data-label="9:00 AM – 12:15 PM (Intercidades #523)">
-          <div>
-            <div class="card-top">
-              <h3>9:00 AM • IC #523</h3>
-              <span class="tag terracotta">Kid-Friendly Pace</span>
-            </div>
-            <div class="option-meta">9:00 AM – 12:15 PM (3 hr 15 min)</div>
+            <div class="option-meta">8:36 AM – 12:00 PM (3 hr 24 min)</div>
             <div class="feature-pills">
               <span class="feature-pill">Intercity</span>
-              <span class="feature-pill">Oriente 9:09 AM</span>
+              <span class="feature-pill">Oriente 11:52 AM</span>
             </div>
-            <p class="card-body-text">Allows a normal breakfast before packing up, and lands in Porto right at 12:15 PM for lunch and afternoon exploring.</p>
+            <p class="card-body-text">Departs Porto Campanhã at 8:36 AM and reaches Lisbon Santa Apolónia at 12:00 PM—gives us a full afternoon in Lisbon on transfer day.</p>
           </div>
           <div class="card-actions">
-            <button class="vote-btn" style="width: 100%;" onclick="togglePick('train-900', this)">♡ Shortlist 9:00 AM</button>
+            <button class="vote-btn" style="width: 100%;" onclick="togglePick('train-836', this)">♡ Shortlist 8:36 AM</button>
           </div>
         </div>
 
-        <!-- 10:00 AM -->
-        <div class="option-card" id="train-1000" data-category="trains" data-label="10:00 AM – 12:59 PM (Alfa Pendular #123)">
+        <!-- 9:31 AM -->
+        <div class="option-card" id="train-931" data-category="trains" data-label="9:31 AM – 12:30 PM (High-Speed #122)">
           <div>
             <div class="card-top">
-              <h3>10:00 AM • AP #123</h3>
-              <span class="tag">Fastest Ride</span>
+              <h3>9:31 AM • High-Speed #122</h3>
+              <span class="tag terracotta">Top Pick</span>
             </div>
-            <div class="option-meta">10:00 AM – 12:59 PM (2 hr 59 min)</div>
+            <div class="option-meta">9:31 AM – 12:30 PM (2 hr 59 min)</div>
             <div class="feature-pills">
-              <span class="feature-pill">High-Speed</span>
-              <span class="feature-pill">Oriente 10:09 AM</span>
+              <span class="feature-pill">Alfa Pendular</span>
+              <span class="feature-pill">Oriente 12:22 PM</span>
             </div>
-            <p class="card-body-text">Zero rush getting three kids out the door; fast 2h 59m ride with cafe car onboard for snacks and arrives right at 1:00 PM.</p>
+            <p class="card-body-text">Fastest morning train (2h 51m to Oriente, 2h 59m to Santa Apolónia) with a relaxed breakfast first and 12:30 PM Lisbon lunch arrival.</p>
           </div>
           <div class="card-actions">
-            <button class="vote-btn" style="width: 100%;" onclick="togglePick('train-1000', this)">♡ Shortlist 10:00 AM</button>
+            <button class="vote-btn" style="width: 100%;" onclick="togglePick('train-931', this)">♡ Shortlist 9:31 AM</button>
           </div>
         </div>
 
-        <!-- 11:00 AM -->
-        <div class="option-card" id="train-1100" data-category="trains" data-label="11:00 AM – 1:59 PM (Alfa Pendular #131)">
+        <!-- 10:36 AM -->
+        <div class="option-card" id="train-1036" data-category="trains" data-label="10:36 AM – 2:00 PM (Intercity #720)">
           <div>
             <div class="card-top">
-              <h3>11:00 AM • AP #131</h3>
-              <span class="tag">Late Morning</span>
+              <h3>10:36 AM • IC #720</h3>
+              <span class="tag">Zero Rush</span>
             </div>
-            <div class="option-meta">11:00 AM – 1:59 PM (2 hr 59 min)</div>
-            <div class="feature-pills">
-              <span class="feature-pill">High-Speed</span>
-              <span class="feature-pill">Oriente 11:09 AM</span>
-            </div>
-            <p class="card-body-text">Standard 11:00 AM hotel checkout timing; bring picnic lunches onboard and arrive in Porto right before room check-in.</p>
-          </div>
-          <div class="card-actions">
-            <button class="vote-btn" style="width: 100%;" onclick="togglePick('train-1100', this)">♡ Shortlist 11:00 AM</button>
-          </div>
-        </div>
-
-        <!-- 12:00 PM -->
-        <div class="option-card" id="train-1200" data-category="trains" data-label="12:00 PM – 3:15 PM (Intercidades #525)">
-          <div>
-            <div class="card-top">
-              <h3>12:00 PM • IC #525</h3>
-              <span class="tag">Direct Check-In</span>
-            </div>
-            <div class="option-meta">12:00 PM – 3:15 PM (3 hr 15 min)</div>
+            <div class="option-meta">10:36 AM – 2:00 PM (3 hr 24 min)</div>
             <div class="feature-pills">
               <span class="feature-pill">Intercity</span>
-              <span class="feature-pill">3:15 PM Arrival</span>
+              <span class="feature-pill">Oriente 1:52 PM</span>
             </div>
-            <p class="card-body-text">Arrive in Porto right at 3:15 PM—meaning we can go straight to our hotel/Airbnb and check in without storing luggage.</p>
+            <p class="card-body-text">Easy morning packing with three kids, grab snacks for the train, and arrive at Santa Apolónia at 2:00 PM close to hotel check-in.</p>
           </div>
           <div class="card-actions">
-            <button class="vote-btn" style="width: 100%;" onclick="togglePick('train-1200', this)">♡ Shortlist 12:00 PM</button>
+            <button class="vote-btn" style="width: 100%;" onclick="togglePick('train-1036', this)">♡ Shortlist 10:36 AM</button>
           </div>
         </div>
 
-        <!-- 2:00 PM -->
-        <div class="option-card" id="train-1400" data-category="trains" data-label="2:00 PM – 4:59 PM (Alfa Pendular #125)">
+        <!-- 11:31 AM -->
+        <div class="option-card" id="train-1131" data-category="trains" data-label="11:31 AM – 2:30 PM (High-Speed #124)">
           <div>
             <div class="card-top">
-              <h3>2:00 PM • AP #125</h3>
-              <span class="tag">Afternoon</span>
+              <h3>11:31 AM • High-Speed #124</h3>
+              <span class="tag">Checkout Timing</span>
             </div>
-            <div class="option-meta">2:00 PM – 4:59 PM (2 hr 59 min)</div>
+            <div class="option-meta">11:31 AM – 2:30 PM (2 hr 59 min)</div>
             <div class="feature-pills">
-              <span class="feature-pill">High-Speed</span>
-              <span class="feature-pill">Nap-Time Friendly</span>
+              <span class="feature-pill">Alfa Pendular</span>
+              <span class="feature-pill">Oriente 2:22 PM</span>
             </div>
-            <p class="card-body-text">Eat lunch in Lisbon first, let younger kids nap on the 3-hour afternoon ride, and arrive in Porto at 5:00 PM ready for dinner.</p>
+            <p class="card-body-text">Lines up right with standard 11:00 AM Porto checkout and lands in Lisbon at 2:30 PM just as rooms are ready.</p>
           </div>
           <div class="card-actions">
-            <button class="vote-btn" style="width: 100%;" onclick="togglePick('train-1400', this)">♡ Shortlist 2:00 PM</button>
+            <button class="vote-btn" style="width: 100%;" onclick="togglePick('train-1131', this)">♡ Shortlist 11:31 AM</button>
           </div>
         </div>
 
+        <!-- 1:31 PM -->
+        <div class="option-card" id="train-1331" data-category="trains" data-label="1:31 PM – 4:30 PM (High-Speed #126)">
+          <div>
+            <div class="card-top">
+              <h3>1:31 PM • High-Speed #126</h3>
+              <span class="tag">Afternoon Nap</span>
+            </div>
+            <div class="option-meta">1:31 PM – 4:30 PM (2 hr 59 min)</div>
+            <div class="feature-pills">
+              <span class="feature-pill">Alfa Pendular</span>
+              <span class="feature-pill">4:30 PM Arrival</span>
+            </div>
+            <p class="card-body-text">Enjoy one last leisurely lunch in Porto, let younger kids nap on the afternoon ride, and arrive in Lisbon at 4:30 PM.</p>
+          </div>
+          <div class="card-actions">
+            <button class="vote-btn" style="width: 100%;" onclick="togglePick('train-1331', this)">♡ Shortlist 1:31 PM</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ==================== 3. RETURN FLIGHTS: LISBON (LIS) -> JAX ==================== -->
+    <div class="section-header">
+      <h2>Return Flights: Lisbon (LIS) → Jacksonville (JAX) • Sat Mar 20 vs. Sun Mar 21</h2>
+      <p>Comparing Saturday vs. Sunday return options. <em>Note: Returning Monday, Mar 22 drops fares to ~$578 if dates are flexible.</em></p>
+    </div>
+
+    <div class="grid-2">
+      <!-- RETURN OPTION 1: SUNDAY VIA BOSTON (RECOMMENDED) -->
+      <div class="option-card" id="ret-opt-1"
+           data-category="returns"
+           data-label="Ret 1: Sun Mar 21 TAP/JetBlue via BOS (10:55 AM – 9:36 PM • $788)"
+           onmouseenter="highlightRoute('ret')"
+           onmouseleave="resetRoutes()">
+        <div>
+          <div class="card-top">
+            <h3>Option 1: Sun Mar 21 • TAP + JetBlue (BOS)</h3>
+            <span class="tag">Top Pick • Single Ticket</span>
+          </div>
+          <div class="option-meta">10:55 AM – 9:36 PM (14 hr 41 min) • $788</div>
+          <div class="feature-pills">
+            <span class="feature-pill">3 hr 35 min in BOS</span>
+            <span class="feature-pill">TP 217 → B6 209</span>
+          </div>
+          <p class="card-body-text">
+            <strong>Best Sunday balance of price and stress-free customs:</strong> Lands in Boston at 3:00 PM with <strong>3 hr 35 min</strong> to clear US immigration, recheck bags, and grab dinner before the 6:35 PM JetBlue flight home (arrives JAX 9:36 PM).
+          </p>
+        </div>
+        <div class="card-actions">
+          <a href="https://www.google.com/travel/flights?q=Flights%20to%20JAX%20from%20LIS%20on%202027-03-21%20oneway" class="btn outline" target="_blank" rel="noopener">View on Google →</a>
+          <button class="vote-btn" onclick="togglePick('ret-opt-1', this)">♡ Shortlist</button>
+        </div>
+      </div>
+
+      <!-- RETURN OPTION 2: SATURDAY VIA BOSTON (SELF-TRANSFER WATCHOUT) -->
+      <div class="option-card alt" id="ret-opt-2"
+           data-category="returns"
+           data-label="Ret 2: Sat Mar 20 TAP/JetBlue via BOS (11:55 AM – 9:36 PM • $911 Self-Transfer)"
+           onmouseenter="highlightRoute('ret')"
+           onmouseleave="resetRoutes()">
+        <div>
+          <div class="card-top">
+            <h3>Option 2: Sat Mar 20 • TAP + JetBlue (BOS)</h3>
+            <span class="tag terracotta">Saturday • Self-Transfer</span>
+          </div>
+          <div class="option-meta">11:55 AM – 9:36 PM (13 hr 41 min) • $911</div>
+          <div class="feature-pills">
+            <span class="feature-pill">2 hr 40 min in BOS</span>
+            <span class="feature-pill">Separate Tickets</span>
+          </div>
+          <p class="card-body-text">
+            Gets us home Saturday night (giving Sunday to recover before work/school), <strong>but note:</strong> Google flags this Saturday combo as a <strong>Self-Transfer</strong> with a tighter <strong>2 hr 40 min</strong> Boston customs/bag-recheck window.
+          </p>
+        </div>
+        <div class="card-actions">
+          <a href="https://www.google.com/travel/flights?q=Flights%20to%20JAX%20from%20LIS%20on%202027-03-20%20oneway" class="btn outline" target="_blank" rel="noopener">View on Google →</a>
+          <button class="vote-btn" onclick="togglePick('ret-opt-2', this)">♡ Shortlist</button>
+        </div>
+      </div>
+
+      <!-- RETURN OPTION 3: SATURDAY UNITED VIA NEWARK -->
+      <div class="option-card" id="ret-opt-3"
+           data-category="returns"
+           data-label="Ret 3: Sat Mar 20 United via EWR (10:15 AM – 6:30 PM • $1,077)"
+           onmouseenter="highlightRoute('ret')"
+           onmouseleave="resetRoutes()">
+        <div>
+          <div class="card-top">
+            <h3>Option 3: Sat Mar 20 • United (via EWR)</h3>
+            <span class="tag">Earliest Home Sat</span>
+          </div>
+          <div class="option-meta">10:15 AM – 6:30 PM (12 hr 15 min) • $1,077</div>
+          <div class="feature-pills">
+            <span class="feature-pill">1 hr 35 min in EWR</span>
+            <span class="feature-pill">Single Airline</span>
+          </div>
+          <p class="card-body-text">
+            Single-airline United itinerary that gets us back into Jacksonville by <strong>6:30 PM Saturday</strong> (3 hours earlier than Boston options), though with a tighter <strong>1 hr 35 min</strong> customs connection in Newark.
+          </p>
+        </div>
+        <div class="card-actions">
+          <a href="https://www.google.com/travel/flights?q=Flights%20to%20JAX%20from%20LIS%20on%202027-03-20%20oneway" class="btn outline" target="_blank" rel="noopener">View on Google →</a>
+          <button class="vote-btn" onclick="togglePick('ret-opt-3', this)">♡ Shortlist</button>
+        </div>
+      </div>
+
+      <!-- RETURN OPTION 4: SUNDAY DELTA/KLM VIA JFK -->
+      <div class="option-card" id="ret-opt-4"
+           data-category="returns"
+           data-label="Ret 4: Sun Mar 21 Delta/Virgin/KLM via JFK (10:00 AM – 9:45 PM • $1,002)"
+           onmouseenter="highlightRoute('ret')"
+           onmouseleave="resetRoutes()">
+        <div>
+          <div class="card-top">
+            <h3>Option 4: Sun Mar 21 • Delta / KLM (via JFK)</h3>
+            <span class="tag">Long JFK Buffer</span>
+          </div>
+          <div class="option-meta">10:00 AM – 9:45 PM (15 hr 45 min) • $1,002</div>
+          <div class="feature-pills">
+            <span class="feature-pill">4 hr 49 min in JFK</span>
+            <span class="feature-pill">Delta / Partner</span>
+          </div>
+          <p class="card-body-text">
+            SkyTeam backup option through <strong>New York (JFK)</strong> with a generous <strong>4 hr 49 min layover</strong> for customs and dinner before arriving in JAX at 9:45 PM.
+          </p>
+        </div>
+        <div class="card-actions">
+          <a href="https://www.google.com/travel/flights?q=Flights%20to%20JAX%20from%20LIS%20on%202027-03-21%20oneway" class="btn outline" target="_blank" rel="noopener">View on Google →</a>
+          <button class="vote-btn" onclick="togglePick('ret-opt-4', this)">♡ Shortlist</button>
+        </div>
       </div>
     </div>
 
@@ -439,8 +545,8 @@
       <div class="card">
         <h3 style="margin-bottom: 0.75rem;">March Forecast</h3>
         <ul class="clean-list">
-          <li><strong>Lisbon:</strong> Highs <strong>60–65°F (16–18°C)</strong>, lows ~48°F. Sunny stretches mixed with brief spring showers.</li>
-          <li><strong>Porto:</strong> Slightly cooler and breezy—highs <strong>58–62°F (14–17°C)</strong>.</li>
+          <li><strong>Porto (Days 1–5):</strong> Highs <strong>58–62°F (14–17°C)</strong>, lows ~46°F. Crisp mornings with occasional spring showers.</li>
+          <li><strong>Lisbon (Days 6–10):</strong> Highs <strong>60–65°F (16–18°C)</strong>, lows ~48°F. Sunny stretches and mild afternoons.</li>
           <li><strong>Sunset:</strong> Around 6:40 PM in mid-March.</li>
         </ul>
       </div>
@@ -448,8 +554,8 @@
       <div class="card">
         <h3 style="margin-bottom: 0.75rem;">Must-Pack Items</h3>
         <ul class="clean-list">
-          <li><strong>Grippy Walking Shoes:</strong> Lisbon's limestone sidewalks (<em>calçada</em>) are steep and get slick when damp.</li>
-          <li><strong>Layers + Rain Shell:</strong> Light sweaters, tees, and a packable waterproof jacket.</li>
+          <li><strong>Grippy Walking Shoes:</strong> Both cities have steep limestone sidewalks (<em>calçada</em>) that get slick when damp.</li>
+          <li><strong>Layers + Rain Shell:</strong> Light sweaters, tees, and a packable waterproof jacket for everyone.</li>
           <li><strong>Adapters:</strong> European <strong>Type C or Type F</strong> (two round prongs).</li>
         </ul>
       </div>
@@ -469,7 +575,7 @@
         </div>
         <ul class="clean-list" style="margin-bottom: 1rem;">
           <li><strong>Passport Validity:</strong> Both US and UK passports must be valid for at least <strong>3 months beyond our departure date</strong> from Europe (and issued within the last 10 years).</li>
-          <li><strong>EES Border Check (Active):</strong> Portugal uses the EU's digital Entry/Exit System—expect a quick photo &amp; fingerprint scan at passport control instead of a manual stamp. Allow extra time at LIS airport.</li>
+          <li><strong>EES Border Check (Active):</strong> Portugal uses the EU's digital Entry/Exit System—expect a quick photo &amp; fingerprint scan at Porto (OPO) arrival instead of a manual stamp.</li>
           <li><strong>ETIAS Pre-Travel Check:</strong> Not yet active for applications, though the EU plans to launch it in 2027 (~€20 online; free under 18 &amp; over 70). We will check the official portal 1–2 months before flying.</li>
         </ul>
         <div class="card-actions">
@@ -499,26 +605,30 @@
       <div class="shortlist-header">
         <div>
           <h3>Your Dinner Table Shortlist</h3>
-          <div style="font-size: 0.82rem; opacity: 0.9;">Collects everything you've tapped "♥ Shortlist" on across Flights, Trains, Lisbon &amp; Porto</div>
+          <div style="font-size: 0.82rem; opacity: 0.9;">Collects everything you've tapped "♡ Shortlist" on across all tabs</div>
         </div>
         <button type="button" class="copy-shortlist-btn" id="copy-shortlist-btn" onclick="copyShortlist()">Copy Picks to Share</button>
       </div>
       <div class="shortlist-grid">
         <div class="shortlist-col">
-          <h4>Outbound Flights</h4>
-          <ul class="shortlist-items" id="summary-flights"><li class="empty-msg">None shortlisted yet</li></ul>
+          <h4>1. Outbound (JAX → OPO)</h4>
+          <ul class="shortlist-items" id="summary-outbound"><li class="empty-msg">None shortlisted yet</li></ul>
         </div>
         <div class="shortlist-col">
-          <h4>Lisbon → Porto Train</h4>
+          <h4>2. Porto Stay</h4>
+          <ul class="shortlist-items" id="summary-porto"><li class="empty-msg">None shortlisted yet</li></ul>
+        </div>
+        <div class="shortlist-col">
+          <h4>3. Train (OPO → LIS)</h4>
           <ul class="shortlist-items" id="summary-trains"><li class="empty-msg">None shortlisted yet</li></ul>
         </div>
         <div class="shortlist-col">
-          <h4>Lisbon Stays</h4>
+          <h4>4. Lisbon Stay</h4>
           <ul class="shortlist-items" id="summary-lisbon"><li class="empty-msg">None shortlisted yet</li></ul>
         </div>
         <div class="shortlist-col">
-          <h4>Porto Stays</h4>
-          <ul class="shortlist-items" id="summary-porto"><li class="empty-msg">None shortlisted yet</li></ul>
+          <h4>5. Return (LIS → JAX)</h4>
+          <ul class="shortlist-items" id="summary-returns"><li class="empty-msg">None shortlisted yet</li></ul>
         </div>
       </div>
     </div>
@@ -528,18 +638,13 @@
   <footer>Portugal 2027 • Family Trip Hub</footer>
 
   <script>
-    // Scroll Train Carousel
     function scrollTrainCarousel(amount) {
       document.getElementById('train-carousel').scrollBy({ left: amount, behavior: 'smooth' });
     }
 
-    // Shared Shortlist Storage (works across all 3 pages)
     function getShortlistStore() {
-      try {
-        return JSON.parse(localStorage.getItem('portugal2027_shortlist') || '{}');
-      } catch (e) {
-        return {};
-      }
+      try { return JSON.parse(localStorage.getItem('portugal2027_shortlist') || '{}'); }
+      catch (e) { return {}; }
     }
 
     function togglePick(cardId, btn) {
@@ -563,38 +668,35 @@
 
     function renderShortlistSummary() {
       const store = getShortlistStore();
-      const buckets = { flights: [], trains: [], lisbon: [], porto: [] };
+      const buckets = { outbound: [], porto: [], trains: [], lisbon: [], returns: [] };
 
       Object.values(store).forEach(item => {
-        if (buckets[item.category]) {
-          buckets[item.category].push(item.label);
-        }
+        if (buckets[item.category]) buckets[item.category].push(item.label);
       });
 
       Object.keys(buckets).forEach(cat => {
         const ul = document.getElementById('summary-' + cat);
         if (!ul) return;
-        if (buckets[cat].length === 0) {
-          ul.innerHTML = '<li class="empty-msg">None shortlisted yet</li>';
-        } else {
-          ul.innerHTML = buckets[cat].map(text => `<li>♥ ${text}</li>`).join('');
-        }
+        ul.innerHTML = buckets[cat].length === 0
+          ? '<li class="empty-msg">None shortlisted yet</li>'
+          : buckets[cat].map(text => `<li>♥ ${text}</li>`).join('');
       });
     }
 
     function copyShortlist() {
       const store = getShortlistStore();
-      const buckets = { flights: [], trains: [], lisbon: [], porto: [] };
+      const buckets = { outbound: [], porto: [], trains: [], lisbon: [], returns: [] };
       Object.values(store).forEach(item => {
         if (buckets[item.category]) buckets[item.category].push(item.label);
       });
 
       const lines = [
         '🇵🇹 My Portugal 2027 Shortlist:',
-        `• Flight: ${buckets.flights.join(' OR ') || 'Undecided'}`,
-        `• Train: ${buckets.trains.join(' OR ') || 'Undecided'}`,
+        `• Outbound (JAX→OPO): ${buckets.outbound.join(' OR ') || 'Undecided'}`,
+        `• Porto Stay: ${buckets.porto.join(' OR ') || 'Undecided'}`,
+        `• Train (OPO→LIS): ${buckets.trains.join(' OR ') || 'Undecided'}`,
         `• Lisbon Stay: ${buckets.lisbon.join(' OR ') || 'Undecided'}`,
-        `• Porto Stay: ${buckets.porto.join(' OR ') || 'Undecided'}`
+        `• Return (LIS→JAX): ${buckets.returns.join(' OR ') || 'Undecided'}`
       ];
 
       navigator.clipboard.writeText(lines.join('\n')).then(() => {
@@ -604,35 +706,33 @@
       });
     }
 
-    // Interactive Flight Route Hover / Tap Controls
     let lockedRoute = null;
-
     function applyRouteState(activeOpt) {
-      const g1 = document.getElementById('group-opt1');
-      const g2 = document.getElementById('group-opt2');
-      const p1 = document.getElementById('pill-opt1');
-      const p2 = document.getElementById('pill-opt2');
+      const gOut = document.getElementById('group-out');
+      const gRet = document.getElementById('group-ret');
+      const pOut = document.getElementById('pill-out');
+      const pRet = document.getElementById('pill-ret');
       const status = document.getElementById('map-status-text');
 
       if (!activeOpt) {
-        g1.classList.remove('dimmed', 'highlighted');
-        g2.classList.remove('dimmed', 'highlighted');
-        p1.classList.remove('active');
-        p2.classList.remove('active');
-        status.innerHTML = '<span><strong>Showing Both Routes:</strong> Solid Terracotta = United/Lufthansa (IAD) • Dashed Blue = American (PHL)</span><span>Total Flight Time: ~9 hr 45 min</span>';
+        gOut.classList.remove('dimmed', 'highlighted');
+        gRet.classList.remove('dimmed', 'highlighted');
+        pOut.classList.remove('active');
+        pRet.classList.remove('active');
+        status.innerHTML = '<span><strong>Full Trip Loop:</strong> Fly into Porto (OPO) → Train South (~3h) → Fly home from Lisbon (LIS)</span><span>Zero backtracking!</span>';
         return;
       }
 
-      if (activeOpt === 'opt1') {
-        g1.classList.add('highlighted'); g1.classList.remove('dimmed');
-        g2.classList.add('dimmed'); g2.classList.remove('highlighted');
-        p1.classList.add('active'); p2.classList.remove('active');
-        status.innerHTML = '<span><strong>Option 1 (United / Lufthansa):</strong> Departs JAX 7:26 PM → 1 hr 9 min layover in Washington Dulles (IAD) → Arrives LIS 10:20 AM⁺¹</span><span>9 hr 54 min</span>';
+      if (activeOpt === 'out') {
+        gOut.classList.add('highlighted'); gOut.classList.remove('dimmed');
+        gRet.classList.add('dimmed'); gRet.classList.remove('highlighted');
+        pOut.classList.add('active'); pRet.classList.remove('active');
+        status.innerHTML = '<span><strong>Outbound (Thu, Mar 11):</strong> JAX → Newark (EWR) → Arrives Porto (OPO) at 9:30 AM⁺¹</span><span>From $389</span>';
       } else {
-        g2.classList.add('highlighted'); g2.classList.remove('dimmed');
-        g1.classList.add('dimmed'); g1.classList.remove('highlighted');
-        p2.classList.add('active'); p1.classList.remove('active');
-        status.innerHTML = '<span><strong>Option 2 (American Airlines):</strong> Departs JAX 6:12 PM → Tight 36 min layover in Philadelphia (PHL) → Arrives LIS 8:55 AM⁺¹</span><span>9 hr 43 min</span>';
+        gRet.classList.add('highlighted'); gRet.classList.remove('dimmed');
+        gOut.classList.add('dimmed'); gOut.classList.remove('highlighted');
+        pRet.classList.add('active'); pOut.classList.remove('active');
+        status.innerHTML = '<span><strong>Return (Sat Mar 20 or Sun Mar 21):</strong> Lisbon (LIS) → Boston (BOS) or Newark (EWR) → JAX</span><span>From $788</span>';
       }
     }
 

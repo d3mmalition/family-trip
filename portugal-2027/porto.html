@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>Portugal 2027 | Porto Options</title>
+  <title>Portugal 2027 | Porto (Days 1–5)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
@@ -14,73 +14,103 @@
   <div class="tile-border"></div>
 
   <header class="hero">
-    <div class="hero-badge">Portugal • Days 6–10</div>
+    <div class="hero-badge">First Stop • Days 1–5 (Mar 12–16)</div>
     <h1>Porto</h1>
-    <p>Dramatic iron bridges, riverside cafes, blue tiles, and the Douro Valley.</p>
+    <p>Land in Porto at 9:30 AM, settle into the riverfront, and explore the Douro Valley.</p>
   </header>
 
   <nav class="tab-bar">
     <a href="../index.html" class="tab-link home-pill">← All Trips</a>
     <a href="index.html" class="tab-link">1. Flights, Train &amp; Prep</a>
-    <a href="lisbon.html" class="tab-link">2. Lisbon Options</a>
-    <a href="porto.html" class="tab-link active">3. Porto Options</a>
+    <a href="porto.html" class="tab-link active">2. Porto (Days 1–5)</a>
+    <a href="lisbon.html" class="tab-link">3. Lisbon (Days 6–10)</a>
   </nav>
 
   <main class="container">
     <div class="city-banner">
       <img src="https://images.unsplash.com/photo-1569959220744-ff553533f492?auto=format&fit=crop&w=1400&q=80" alt="Ribeira riverfront and Dom Luis I Bridge in Porto" />
       <div class="city-banner-body">
-        <h2 style="font-family: 'Playfair Display', serif; color: var(--azulejo-dark); font-size: 1.75rem;">Porto Stays &amp; Activities</h2>
-        <p style="color: var(--text-muted); font-size: 0.95rem;">Compare Porto neighborhood stays and pick our Douro Valley &amp; riverfront experiences.</p>
+        <h2 style="font-family: 'Playfair Display', serif; color: var(--azulejo-dark); font-size: 1.75rem;">Porto Stays &amp; Kid-Friendly Activities</h2>
+        <p style="color: var(--text-muted); font-size: 0.95rem;">Arrival at <strong>Porto Airport (OPO)</strong> is only ~20 minutes by Uber/van from downtown Porto.</p>
       </div>
     </div>
 
     <div class="section-header">
       <h2>Where to Stay in Porto (3 Contenders)</h2>
-      <p>Compare riverfront views vs. flatter historic center streets.</p>
+      <p>Tap <strong>"♡ Shortlist"</strong> on your top stay choice.</p>
     </div>
 
     <div class="grid-3">
-      <div class="option-card">
-        <div>
-          <div class="card-top">
-            <h3>Option 1: Ribeira Riverfront</h3>
-            <span class="tag">Iconic Views</span>
+      <div class="option-card has-photo" id="porto-stay-1" data-category="porto" data-label="Porto Opt 1: Ribeira Riverfront">
+        <img class="option-photo" src="https://images.unsplash.com/photo-1569959220744-ff553533f492?auto=format&fit=crop&w=800&q=80" alt="Ribeira Porto" />
+        <div class="option-content">
+          <div>
+            <div class="card-top">
+              <h3>Option 1: Ribeira Riverfront</h3>
+              <span class="tag">Iconic Views</span>
+            </div>
+            <div class="option-meta">[Hotel / Apartment Name] • $$$</div>
+            <div class="feature-pills">
+              <span class="feature-pill">River Views</span>
+              <span class="feature-pill">Steep Hills</span>
+            </div>
+            <p class="card-body-text">Right on the Douro River looking across at the Dom Luís I Bridge and port cellars. Amazing views, though steep cobblestone walks uphill with strollers/kids.</p>
           </div>
-          <div class="option-meta">[Hotel / Apartment Name] • $$$</div>
-          <p class="card-body-text">Right on the Douro River looking across at the Dom Luís I Bridge and port cellars. Lively atmosphere, steep walk uphill into town.</p>
+          <div class="card-actions">
+            <a href="#" class="btn outline" target="_blank">View Listing →</a>
+            <button class="vote-btn" onclick="togglePick('porto-stay-1', this)">♡ Shortlist</button>
+          </div>
         </div>
-        <a href="#" class="btn outline" target="_blank">View Property Link →</a>
       </div>
 
-      <div class="option-card">
-        <div>
-          <div class="card-top">
-            <h3>Option 2: Baixa / Aliados</h3>
-            <span class="tag">Central &amp; Easy</span>
+      <div class="option-card has-photo" id="porto-stay-2" data-category="porto" data-label="Porto Opt 2: Baixa / Aliados">
+        <img class="option-photo" src="https://images.unsplash.com/photo-1555881400-74d7acaacd8b?auto=format&fit=crop&w=800&q=80" alt="Baixa Porto" />
+        <div class="option-content">
+          <div>
+            <div class="card-top">
+              <h3>Option 2: Baixa / Aliados</h3>
+              <span class="tag">Best for Kids</span>
+            </div>
+            <div class="option-meta">[Hotel / Apartment Name] • $$</div>
+            <div class="feature-pills">
+              <span class="feature-pill">Flatter Streets</span>
+              <span class="feature-pill">Easy Van Pickup</span>
+            </div>
+            <p class="card-body-text">Central, flatter avenues near São Bento Station and casual cafes. Easiest spot for taxi/Uber drop-offs and morning train departures to Lisbon.</p>
           </div>
-          <div class="option-meta">[Hotel / Apartment Name] • $$</div>
-          <p class="card-body-text">Steps from São Bento Station, cafes, and shops. Easy access for taxis/vans if we do a Douro Valley pickup.</p>
+          <div class="card-actions">
+            <a href="#" class="btn outline" target="_blank">View Listing →</a>
+            <button class="vote-btn" onclick="togglePick('porto-stay-2', this)">♡ Shortlist</button>
+          </div>
         </div>
-        <a href="#" class="btn outline" target="_blank">View Property Link →</a>
       </div>
 
-      <div class="option-card">
-        <div>
-          <div class="card-top">
-            <h3>Option 3: Vila Nova de Gaia</h3>
-            <span class="tag">Modern &amp; Spacious</span>
+      <div class="option-card has-photo" id="porto-stay-3" data-category="porto" data-label="Porto Opt 3: Vila Nova de Gaia">
+        <img class="option-photo" src="https://images.unsplash.com/photo-1513735492246-483525079686?auto=format&fit=crop&w=800&q=80" alt="Vila Nova de Gaia" />
+        <div class="option-content">
+          <div>
+            <div class="card-top">
+              <h3>Option 3: Vila Nova de Gaia</h3>
+              <span class="tag">Spacious Suites</span>
+            </div>
+            <div class="option-meta">[Hotel / Apartment Name] • $$</div>
+            <div class="feature-pills">
+              <span class="feature-pill">Modern Hotels</span>
+              <span class="feature-pill">Skyline Views</span>
+            </div>
+            <p class="card-body-text">Just across the river on the south bank—larger family suites, wide riverfront boardwalk for kids to walk safely, and views of Porto's colorful hillside.</p>
           </div>
-          <div class="option-meta">[Hotel / Apartment Name] • $$</div>
-          <p class="card-body-text">Just across the bridge on the south bank—newer hotels with skyline views of Porto's colorful hillside.</p>
+          <div class="card-actions">
+            <a href="#" class="btn outline" target="_blank">View Listing →</a>
+            <button class="vote-btn" onclick="togglePick('porto-stay-3', this)">♡ Shortlist</button>
+          </div>
         </div>
-        <a href="#" class="btn outline" target="_blank">View Property Link →</a>
       </div>
     </div>
 
     <div class="section-header">
       <h2>Things to Do in Porto</h2>
-      <p>Vote on whether we want a guided Douro Valley van tour or a scenic train day.</p>
+      <p>Mix of pre-booked highlights and easy family outings.</p>
     </div>
 
     <div class="grid-2">
@@ -91,42 +121,116 @@
             <span>Douro Valley Day Trip</span>
             <span class="tag terracotta">Decide Format</span>
           </div>
-          <div class="activity-desc"><strong>Option A:</strong> Private family van tour with vineyard lunch &amp; river boat. <strong>Option B:</strong> Scenic Linha do Douro train to Pinhão.</div>
+          <div class="activity-desc"><strong>Option A:</strong> Private family van tour with vineyard lunch &amp; boat ride (easiest with kids ages 3–8). <strong>Option B:</strong> Scenic Linha do Douro train to Pinhão.</div>
         </div>
         <div class="activity-item">
           <div class="activity-title">
             <span>Livraria Lello Bookstore</span>
             <span class="tag terracotta">Timed Ticket</span>
           </div>
-          <div class="activity-desc">Famous neo-Gothic staircase; voucher price applies toward a book purchase inside.</div>
+          <div class="activity-desc">Famous neo-Gothic staircase; book the earliest morning slot so kids aren't stuck in a long queue.</div>
         </div>
         <div class="activity-item">
           <div class="activity-title">
             <span>Port Wine Lodge Tasting (Gaia)</span>
             <span class="tag">Reserve Slot</span>
           </div>
-          <div class="activity-desc">Guided cellar tour across the river (e.g., Graham's, Taylor's, or Cálem).</div>
+          <div class="activity-desc">Guided cellar tour across the river (e.g., Graham's or Taylor's—many offer grape juice tastings for kids).</div>
         </div>
       </div>
 
       <div class="card">
-        <h3 style="margin-bottom: 0.75rem;">Flexible / No Reservation Needed</h3>
-        <div class="activity-item">
-          <div class="activity-title"><span>São Bento Train Station</span></div>
-          <div class="activity-desc">Free to walk in and see the 20,000 hand-painted blue azulejo tiles depicting Portuguese history.</div>
-        </div>
-        <div class="activity-item">
-          <div class="activity-title"><span>Dom Luís I Bridge Sunset Walk</span></div>
-          <div class="activity-desc">Walk across the top pedestrian deck at golden hour for the best photo spot in Porto.</div>
-        </div>
+        <h3 style="margin-bottom: 0.75rem;">Flexible / Kid-Friendly</h3>
         <div class="activity-item">
           <div class="activity-title"><span>Six Bridges Rabelo Boat Cruise</span></div>
-          <div class="activity-desc">50-minute wooden boat ride departing every half hour right from the Ribeira dock.</div>
+          <div class="activity-desc">50-minute wooden boat ride departing every half hour from Ribeira—kids love going under the giant iron bridges.</div>
         </div>
+        <div class="activity-item">
+          <div class="activity-title"><span>São Bento Train Station Tiles</span></div>
+          <div class="activity-desc">Quick 15-minute stop to see 20,000 hand-painted blue tiles depicting horses, kings, and trains.</div>
+        </div>
+        <div class="activity-item">
+          <div class="activity-title"><span>Gaia Cable Car (Teleférico)</span></div>
+          <div class="activity-desc">5-minute gondola ride between the upper deck of the Dom Luís I Bridge and the Gaia riverfront.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LIVE SHORTLIST SUMMARY -->
+    <div class="shortlist-summary-box">
+      <div class="shortlist-header">
+        <div>
+          <h3>Your Dinner Table Shortlist</h3>
+          <div style="font-size: 0.82rem; opacity: 0.9;">Updates live across all tabs</div>
+        </div>
+        <button type="button" class="copy-shortlist-btn" id="copy-shortlist-btn" onclick="copyShortlist()">Copy Picks to Share</button>
+      </div>
+      <div class="shortlist-grid">
+        <div class="shortlist-col"><h4>1. Outbound</h4><ul class="shortlist-items" id="summary-outbound"></ul></div>
+        <div class="shortlist-col"><h4>2. Porto Stay</h4><ul class="shortlist-items" id="summary-porto"></ul></div>
+        <div class="shortlist-col"><h4>3. Train</h4><ul class="shortlist-items" id="summary-trains"></ul></div>
+        <div class="shortlist-col"><h4>4. Lisbon Stay</h4><ul class="shortlist-items" id="summary-lisbon"></ul></div>
+        <div class="shortlist-col"><h4>5. Return</h4><ul class="shortlist-items" id="summary-returns"></ul></div>
       </div>
     </div>
   </main>
 
   <footer>Portugal 2027 • Family Trip Hub</footer>
+
+  <script>
+    function getShortlistStore() {
+      try { return JSON.parse(localStorage.getItem('portugal2027_shortlist') || '{}'); }
+      catch (e) { return {}; }
+    }
+    function togglePick(cardId, btn) {
+      const card = document.getElementById(cardId);
+      const isPicked = card.classList.toggle('is-picked');
+      btn.classList.toggle('picked', isPicked);
+      btn.textContent = isPicked ? '♥ Shortlisted' : '♡ Shortlist';
+      const store = getShortlistStore();
+      if (isPicked) store[cardId] = { category: card.dataset.category, label: card.dataset.label };
+      else delete store[cardId];
+      localStorage.setItem('portugal2027_shortlist', JSON.stringify(store));
+      renderShortlistSummary();
+    }
+    function renderShortlistSummary() {
+      const store = getShortlistStore();
+      const buckets = { outbound: [], porto: [], trains: [], lisbon: [], returns: [] };
+      Object.values(store).forEach(i => { if (buckets[i.category]) buckets[i.category].push(i.label); });
+      Object.keys(buckets).forEach(cat => {
+        const ul = document.getElementById('summary-' + cat);
+        if (ul) ul.innerHTML = buckets[cat].length ? buckets[cat].map(t => `<li>♥ ${t}</li>`).join('') : '<li class="empty-msg">None shortlisted yet</li>';
+      });
+    }
+    function copyShortlist() {
+      const store = getShortlistStore();
+      const b = { outbound: [], porto: [], trains: [], lisbon: [], returns: [] };
+      Object.values(store).forEach(i => { if (b[i.category]) b[i.category].push(i.label); });
+      const text = [
+        '🇵🇹 My Portugal 2027 Shortlist:',
+        `• Outbound (JAX→OPO): ${b.outbound.join(' OR ') || 'Undecided'}`,
+        `• Porto Stay: ${b.porto.join(' OR ') || 'Undecided'}`,
+        `• Train (OPO→LIS): ${b.trains.join(' OR ') || 'Undecided'}`,
+        `• Lisbon Stay: ${b.lisbon.join(' OR ') || 'Undecided'}`,
+        `• Return (LIS→JAX): ${b.returns.join(' OR ') || 'Undecided'}`
+      ].join('\n');
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = document.getElementById('copy-shortlist-btn');
+        btn.textContent = 'Copied! ✓';
+        setTimeout(() => { btn.textContent = 'Copy Picks to Share'; }, 2000);
+      });
+    }
+    window.addEventListener('DOMContentLoaded', () => {
+      const store = getShortlistStore();
+      document.querySelectorAll('.option-card[id]').forEach(card => {
+        if (store[card.id]) {
+          card.classList.add('is-picked');
+          const btn = card.querySelector('.vote-btn');
+          if (btn) { btn.classList.add('picked'); btn.textContent = '♥ Shortlisted'; }
+        }
+      });
+      renderShortlistSummary();
+    });
+  </script>
 </body>
 </html>
