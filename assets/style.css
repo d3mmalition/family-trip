@@ -457,3 +457,150 @@ footer {
 .airport-pin.dest {
   background: var(--terracotta);
 }
+
+/* Horizontal Train Carousel */
+.carousel-wrapper {
+  position: relative;
+  margin-bottom: 2rem;
+}
+
+.carousel-controls {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.carousel-btn {
+  background: #FFFFFF;
+  border: 1.5px solid var(--azulejo);
+  color: var(--azulejo);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.18s ease;
+}
+
+.carousel-btn:hover {
+  background: var(--azulejo);
+  color: #FFFFFF;
+}
+
+.train-carousel {
+  display: flex;
+  gap: 1.25rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding: 0.25rem 0.25rem 1rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--azulejo) var(--azulejo-light);
+}
+
+.train-carousel::-webkit-scrollbar {
+  height: 8px;
+}
+
+.train-carousel::-webkit-scrollbar-track {
+  background: var(--azulejo-light);
+  border-radius: 999px;
+}
+
+.train-carousel::-webkit-scrollbar-thumb {
+  background: var(--azulejo);
+  border-radius: 999px;
+}
+
+.train-carousel .option-card {
+  flex: 0 0 295px;
+  scroll-snap-align: start;
+}
+
+/* Live Shortlist Summary Box */
+.shortlist-summary-box {
+  background: #FFFFFF;
+  border: 2.5px solid var(--terracotta);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 28px rgba(200, 90, 50, 0.12);
+  margin-top: 2.5rem;
+}
+
+.shortlist-header {
+  background: var(--terracotta);
+  color: #FFFFFF;
+  padding: 1rem 1.35rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.shortlist-header h3 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.25rem;
+  color: #FFFFFF;
+  margin: 0;
+}
+
+.copy-shortlist-btn {
+  background: #FFFFFF;
+  color: var(--terracotta);
+  border: none;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 0.45rem 0.95rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.copy-shortlist-btn:hover {
+  transform: translateY(-1px);
+}
+
+.shortlist-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.25rem;
+  padding: 1.35rem;
+}
+
+.shortlist-col h4 {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--azulejo);
+  margin-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.3rem;
+}
+
+.shortlist-items {
+  list-style: none;
+  font-size: 0.9rem;
+}
+
+.shortlist-items li {
+  padding: 0.35rem 0;
+  color: var(--text-main);
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.shortlist-items li.empty-msg {
+  color: var(--text-muted);
+  font-style: italic;
+  font-weight: 400;
+}

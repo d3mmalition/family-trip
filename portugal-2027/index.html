@@ -98,24 +98,15 @@
       display: block;
     }
 
-    /* Route Path Transitions */
     .flight-arc {
       fill: none;
       stroke-linecap: round;
       transition: opacity 0.25s ease, stroke-width 0.25s ease;
     }
 
-    .route-group {
-      transition: opacity 0.25s ease;
-    }
-
-    .route-group.dimmed {
-      opacity: 0.22;
-    }
-
-    .route-group.highlighted .flight-arc {
-      stroke-width: 4.5;
-    }
+    .route-group { transition: opacity 0.25s ease; }
+    .route-group.dimmed { opacity: 0.22; }
+    .route-group.highlighted .flight-arc { stroke-width: 4.5; }
 
     .map-caption-bar {
       background: var(--azulejo-light);
@@ -150,12 +141,12 @@
     <div class="decision-banner">
       <div>
         <strong>Dinner Table Action Items:</strong>
-        <span style="font-size: 0.9rem; color: var(--text-muted);">Tap <strong>"♡ Shortlist"</strong> on your top flight &amp; train choices to compare.</span>
+        <span style="font-size: 0.9rem; color: var(--text-muted);">Tap <strong>"♡ Shortlist"</strong> on your favorites—your summary updates automatically at the bottom.</span>
       </div>
       <div class="decision-pills">
         <span class="pill">1. Pick Outbound Flight</span>
         <span class="pill">2. Vote on Stays</span>
-        <span class="pill">3. Pick Train Window</span>
+        <span class="pill">3. Pick Train Time</span>
       </div>
     </div>
 
@@ -168,6 +159,8 @@
     <div class="grid-2">
       <!-- OPTION 1: UNITED / LUFTHANSA -->
       <div class="option-card" id="flight-opt-1"
+           data-category="flights"
+           data-label="United / Lufthansa via IAD (7:26 PM – 10:20 AM⁺¹ • $611–$731)"
            onmouseenter="highlightRoute('opt1')"
            onmouseleave="resetRoutes()">
         <div>
@@ -195,6 +188,8 @@
 
       <!-- OPTION 2: AMERICAN AIRLINES BACKUP -->
       <div class="option-card alt" id="flight-opt-2"
+           data-category="flights"
+           data-label="American Airlines via PHL (6:12 PM – 8:55 AM⁺¹ • $412)"
            onmouseenter="highlightRoute('opt2')"
            onmouseleave="resetRoutes()">
         <div>
@@ -251,34 +246,20 @@
               <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#DCE8F5" stroke-width="1"/>
             </pattern>
           </defs>
-
-          <!-- Subtle Nautical Grid -->
           <rect width="900" height="320" fill="url(#oceanGrid)" rx="8" />
-
-          <!-- Stylized US East Coast Silhouette -->
           <path d="M 0,40 L 295,40 L 285,75 L 265,105 L 245,130 L 225,155 L 200,185 L 180,220 L 172,265 L 160,295 L 145,275 L 140,235 L 110,230 L 60,245 L 0,255 Z"
                 fill="#E3DFD7" stroke="#C7C1B5" stroke-width="1.5" />
-
-          <!-- Stylized Iberian Peninsula (Portugal & Spain) Silhouette -->
           <path d="M 745,115 L 820,105 L 865,120 L 875,160 L 845,205 L 795,225 L 755,215 L 742,185 L 738,145 Z"
                 fill="#E3DFD7" stroke="#C7C1B5" stroke-width="1.5" />
-          <!-- Portugal Highlight Strip -->
           <path d="M 745,122 L 768,122 L 766,212 L 744,210 L 738,165 Z"
                 fill="#D6CFC2" stroke="#B8B0A0" stroke-width="1" />
-
-          <!-- Atlantic Ocean Label -->
           <text x="470" y="255" text-anchor="middle" fill="#8FAAC7" font-family="Playfair Display, Georgia, serif" font-style="italic" font-size="18" letter-spacing="3">
             NORTH ATLANTIC OCEAN
           </text>
 
-          <!-- ==================== OPTION 2 ROUTE: JAX -> PHL -> LIS (BLUE) ==================== -->
           <g id="group-opt2" class="route-group">
-            <!-- JAX to PHL -->
             <path class="flight-arc" d="M 162,225 Q 190,165 245,122" stroke="#1D4E89" stroke-width="3" stroke-dasharray="6,5" />
-            <!-- PHL to LIS -->
             <path class="flight-arc" d="M 245,122 Q 495,22 745,168" stroke="#1D4E89" stroke-width="3" stroke-dasharray="6,5" />
-
-            <!-- PHL Hub Marker & Label -->
             <circle cx="245" cy="122" r="6" fill="#1D4E89" stroke="#FFFFFF" stroke-width="2" />
             <rect x="255" y="102" width="138" height="24" rx="6" fill="#1D4E89" />
             <text x="324" y="118" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="11" font-weight="700">
@@ -286,14 +267,9 @@
             </text>
           </g>
 
-          <!-- ==================== OPTION 1 ROUTE: JAX -> IAD -> LIS (TERRACOTTA) ==================== -->
           <g id="group-opt1" class="route-group">
-            <!-- JAX to IAD -->
             <path class="flight-arc" d="M 162,225 Q 185,180 226,144" stroke="#C85A32" stroke-width="3.5" />
-            <!-- IAD to LIS -->
             <path class="flight-arc" d="M 226,144 Q 485,48 745,168" stroke="#C85A32" stroke-width="3.5" />
-
-            <!-- IAD Hub Marker & Label -->
             <circle cx="226" cy="144" r="6.5" fill="#C85A32" stroke="#FFFFFF" stroke-width="2" />
             <rect x="236" y="142" width="144" height="24" rx="6" fill="#C85A32" />
             <text x="308" y="158" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="11" font-weight="700">
@@ -301,14 +277,12 @@
             </text>
           </g>
 
-          <!-- ==================== ORIGIN: JACKSONVILLE (JAX) ==================== -->
           <circle cx="162" cy="225" r="7" fill="#13355E" stroke="#FFFFFF" stroke-width="2.5" />
           <rect x="34" y="213" width="118" height="26" rx="6" fill="#13355E" />
           <text x="93" y="230" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="11.5" font-weight="700">
             JAX • Jacksonville
           </text>
 
-          <!-- ==================== DESTINATION: LISBON (LIS) ==================== -->
           <circle cx="745" cy="168" r="7.5" fill="#C85A32" stroke="#FFFFFF" stroke-width="2.5" />
           <rect x="758" y="155" width="106" height="26" rx="6" fill="#13355E" />
           <text x="811" y="172" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="11.5" font-weight="700">
@@ -323,76 +297,138 @@
       </div>
     </div>
 
-<!-- ==================== TRAIN OPTIONS ==================== -->
-    <div class="section-header">
-      <h2>Lisbon → Porto Train Options (Tue, Mar 16)</h2>
-      <p>Direct trains from <strong>Lisbon Santa Apolónia</strong> (or Oriente +9 min) to <strong>Porto Campanhã</strong>. <em>Tip: Book directly on <strong>cp.pt</strong> (~$28–$38) instead of Rail Ninja ($58–$73).</em></p>
-    </div>
-
-    <div class="grid-3">
-      <!-- TRAIN OPTION 1: EARLY INTERCITY -->
-      <div class="option-card" id="train-opt-1">
-        <div>
-          <div class="card-top">
-            <h3>6:30 AM • Intercity #521</h3>
-            <span class="tag">Early &amp; Budget</span>
-          </div>
-          <div class="option-meta">6:30 AM – 9:54 AM (3 hr 24 min) • ~$28–$58</div>
-          <div class="feature-pills">
-            <span class="feature-pill">Direct Train</span>
-            <span class="feature-pill">Full Day in Porto</span>
-          </div>
-          <p class="card-body-text">
-            Departs <strong>Santa Apolónia at 6:30 AM</strong> (Oriente 6:39 AM) and arrives at <strong>Porto Campanhã at 9:54 AM</strong>. Best if we want a full first day in Porto, though an early wake-up call.
-          </p>
-        </div>
-        <div class="card-actions">
-          <button class="vote-btn" style="width: 100%;" onclick="togglePick('train-opt-1', this)">♡ Shortlist 6:30 AM</button>
-        </div>
+    <!-- ==================== KID-FRIENDLY TRAIN CAROUSEL (8:00 AM+) ==================== -->
+    <div class="section-header" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1rem;">
+      <div>
+        <h2>Lisbon → Porto Train Carousel (Starting 8:00 AM)</h2>
+        <p>Scroll or use the arrows to browse direct trains from <strong>Santa Apolónia</strong> (Oriente +9 min) to <strong>Porto Campanhã</strong>. <em>Book on <strong>cp.pt</strong> (~$28–$38; kids under 4 free, ages 4–12 50% off).</em></p>
       </div>
-
-      <!-- TRAIN OPTION 2: 7:00 AM HIGH-SPEED -->
-      <div class="option-card" id="train-opt-2">
-        <div>
-          <div class="card-top">
-            <h3>7:00 AM • High-Speed #121</h3>
-            <span class="tag">Fastest Option</span>
-          </div>
-          <div class="option-meta">7:00 AM – 9:59 AM (2 hr 59 min) • ~$35–$73</div>
-          <div class="feature-pills">
-            <span class="feature-pill">Alfa Pendular</span>
-            <span class="feature-pill">2h 50m from Oriente</span>
-          </div>
-          <p class="card-body-text">
-            High-speed <strong>Alfa Pendular</strong> departing <strong>Santa Apolónia at 7:00 AM</strong> (Oriente 7:09 AM) and arriving at <strong>Porto Campanhã at 9:59 AM</strong>—25 minutes faster than the Intercity.
-          </p>
-        </div>
-        <div class="card-actions">
-          <button class="vote-btn" style="width: 100%;" onclick="togglePick('train-opt-2', this)">♡ Shortlist 7:00 AM</button>
-        </div>
-      </div>
-
-      <!-- TRAIN OPTION 3: 8:00 AM HIGH-SPEED -->
-      <div class="option-card" id="train-opt-3">
-        <div>
-          <div class="card-top">
-            <h3>8:00 AM • High-Speed #141</h3>
-            <span class="tag terracotta">Most Relaxed</span>
-          </div>
-          <div class="option-meta">8:00 AM – 11:05 AM (3 hr 5 min) • ~$35–$73</div>
-          <div class="feature-pills">
-            <span class="feature-pill">Alfa Pendular</span>
-            <span class="feature-pill">Easier Morning</span>
-          </div>
-          <p class="card-body-text">
-            Departs <strong>Santa Apolónia at 8:00 AM</strong> (Oriente 8:09 AM) and arrives at <strong>Porto Campanhã at 11:05 AM</strong>—gives everyone an extra hour to pack and grab coffee before heading to the station.
-          </p>
-        </div>
-        <div class="card-actions">
-          <button class="vote-btn" style="width: 100%;" onclick="togglePick('train-opt-3', this)">♡ Shortlist 8:00 AM</button>
-        </div>
+      <div class="carousel-controls">
+        <button type="button" class="carousel-btn" onclick="scrollTrainCarousel(-320)" aria-label="Scroll left">‹</button>
+        <button type="button" class="carousel-btn" onclick="scrollTrainCarousel(320)" aria-label="Scroll right">›</button>
       </div>
     </div>
+
+    <div class="carousel-wrapper">
+      <div class="train-carousel" id="train-carousel">
+
+        <!-- 8:00 AM -->
+        <div class="option-card" id="train-800" data-category="trains" data-label="8:00 AM – 11:05 AM (Alfa Pendular #141)">
+          <div>
+            <div class="card-top">
+              <h3>8:00 AM • AP #141</h3>
+              <span class="tag">Earliest Pick</span>
+            </div>
+            <div class="option-meta">8:00 AM – 11:05 AM (3 hr 05 min)</div>
+            <div class="feature-pills">
+              <span class="feature-pill">High-Speed</span>
+              <span class="feature-pill">Oriente 8:09 AM</span>
+            </div>
+            <p class="card-body-text">Doable morning wake-up with kids; arrives in Porto at 11:05 AM in time to drop bags and grab an early riverside lunch.</p>
+          </div>
+          <div class="card-actions">
+            <button class="vote-btn" style="width: 100%;" onclick="togglePick('train-800', this)">♡ Shortlist 8:00 AM</button>
+          </div>
+        </div>
+
+        <!-- 9:00 AM -->
+        <div class="option-card" id="train-900" data-category="trains" data-label="9:00 AM – 12:15 PM (Intercidades #523)">
+          <div>
+            <div class="card-top">
+              <h3>9:00 AM • IC #523</h3>
+              <span class="tag terracotta">Kid-Friendly Pace</span>
+            </div>
+            <div class="option-meta">9:00 AM – 12:15 PM (3 hr 15 min)</div>
+            <div class="feature-pills">
+              <span class="feature-pill">Intercity</span>
+              <span class="feature-pill">Oriente 9:09 AM</span>
+            </div>
+            <p class="card-body-text">Allows a normal breakfast before packing up, and lands in Porto right at 12:15 PM for lunch and afternoon exploring.</p>
+          </div>
+          <div class="card-actions">
+            <button class="vote-btn" style="width: 100%;" onclick="togglePick('train-900', this)">♡ Shortlist 9:00 AM</button>
+          </div>
+        </div>
+
+        <!-- 10:00 AM -->
+        <div class="option-card" id="train-1000" data-category="trains" data-label="10:00 AM – 12:59 PM (Alfa Pendular #123)">
+          <div>
+            <div class="card-top">
+              <h3>10:00 AM • AP #123</h3>
+              <span class="tag">Fastest Ride</span>
+            </div>
+            <div class="option-meta">10:00 AM – 12:59 PM (2 hr 59 min)</div>
+            <div class="feature-pills">
+              <span class="feature-pill">High-Speed</span>
+              <span class="feature-pill">Oriente 10:09 AM</span>
+            </div>
+            <p class="card-body-text">Zero rush getting three kids out the door; fast 2h 59m ride with cafe car onboard for snacks and arrives right at 1:00 PM.</p>
+          </div>
+          <div class="card-actions">
+            <button class="vote-btn" style="width: 100%;" onclick="togglePick('train-1000', this)">♡ Shortlist 10:00 AM</button>
+          </div>
+        </div>
+
+        <!-- 11:00 AM -->
+        <div class="option-card" id="train-1100" data-category="trains" data-label="11:00 AM – 1:59 PM (Alfa Pendular #131)">
+          <div>
+            <div class="card-top">
+              <h3>11:00 AM • AP #131</h3>
+              <span class="tag">Late Morning</span>
+            </div>
+            <div class="option-meta">11:00 AM – 1:59 PM (2 hr 59 min)</div>
+            <div class="feature-pills">
+              <span class="feature-pill">High-Speed</span>
+              <span class="feature-pill">Oriente 11:09 AM</span>
+            </div>
+            <p class="card-body-text">Standard 11:00 AM hotel checkout timing; bring picnic lunches onboard and arrive in Porto right before room check-in.</p>
+          </div>
+          <div class="card-actions">
+            <button class="vote-btn" style="width: 100%;" onclick="togglePick('train-1100', this)">♡ Shortlist 11:00 AM</button>
+          </div>
+        </div>
+
+        <!-- 12:00 PM -->
+        <div class="option-card" id="train-1200" data-category="trains" data-label="12:00 PM – 3:15 PM (Intercidades #525)">
+          <div>
+            <div class="card-top">
+              <h3>12:00 PM • IC #525</h3>
+              <span class="tag">Direct Check-In</span>
+            </div>
+            <div class="option-meta">12:00 PM – 3:15 PM (3 hr 15 min)</div>
+            <div class="feature-pills">
+              <span class="feature-pill">Intercity</span>
+              <span class="feature-pill">3:15 PM Arrival</span>
+            </div>
+            <p class="card-body-text">Arrive in Porto right at 3:15 PM—meaning we can go straight to our hotel/Airbnb and check in without storing luggage.</p>
+          </div>
+          <div class="card-actions">
+            <button class="vote-btn" style="width: 100%;" onclick="togglePick('train-1200', this)">♡ Shortlist 12:00 PM</button>
+          </div>
+        </div>
+
+        <!-- 2:00 PM -->
+        <div class="option-card" id="train-1400" data-category="trains" data-label="2:00 PM – 4:59 PM (Alfa Pendular #125)">
+          <div>
+            <div class="card-top">
+              <h3>2:00 PM • AP #125</h3>
+              <span class="tag">Afternoon</span>
+            </div>
+            <div class="option-meta">2:00 PM – 4:59 PM (2 hr 59 min)</div>
+            <div class="feature-pills">
+              <span class="feature-pill">High-Speed</span>
+              <span class="feature-pill">Nap-Time Friendly</span>
+            </div>
+            <p class="card-body-text">Eat lunch in Lisbon first, let younger kids nap on the 3-hour afternoon ride, and arrive in Porto at 5:00 PM ready for dinner.</p>
+          </div>
+          <div class="card-actions">
+            <button class="vote-btn" style="width: 100%;" onclick="togglePick('train-1400', this)">♡ Shortlist 2:00 PM</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
     <!-- ==================== WEATHER & PACKING ==================== -->
     <div class="section-header">
       <h2>March Weather &amp; Packing Essentials</h2>
@@ -458,18 +494,114 @@
       </div>
     </div>
 
+    <!-- ==================== LIVE DINNER SHORTLIST COLLECTION ==================== -->
+    <div class="shortlist-summary-box" id="shortlist-summary">
+      <div class="shortlist-header">
+        <div>
+          <h3>Your Dinner Table Shortlist</h3>
+          <div style="font-size: 0.82rem; opacity: 0.9;">Collects everything you've tapped "♥ Shortlist" on across Flights, Trains, Lisbon &amp; Porto</div>
+        </div>
+        <button type="button" class="copy-shortlist-btn" id="copy-shortlist-btn" onclick="copyShortlist()">Copy Picks to Share</button>
+      </div>
+      <div class="shortlist-grid">
+        <div class="shortlist-col">
+          <h4>Outbound Flights</h4>
+          <ul class="shortlist-items" id="summary-flights"><li class="empty-msg">None shortlisted yet</li></ul>
+        </div>
+        <div class="shortlist-col">
+          <h4>Lisbon → Porto Train</h4>
+          <ul class="shortlist-items" id="summary-trains"><li class="empty-msg">None shortlisted yet</li></ul>
+        </div>
+        <div class="shortlist-col">
+          <h4>Lisbon Stays</h4>
+          <ul class="shortlist-items" id="summary-lisbon"><li class="empty-msg">None shortlisted yet</li></ul>
+        </div>
+        <div class="shortlist-col">
+          <h4>Porto Stays</h4>
+          <ul class="shortlist-items" id="summary-porto"><li class="empty-msg">None shortlisted yet</li></ul>
+        </div>
+      </div>
+    </div>
+
   </main>
 
   <footer>Portugal 2027 • Family Trip Hub</footer>
 
   <script>
-    // Dinner Shortlist Toggle
+    // Scroll Train Carousel
+    function scrollTrainCarousel(amount) {
+      document.getElementById('train-carousel').scrollBy({ left: amount, behavior: 'smooth' });
+    }
+
+    // Shared Shortlist Storage (works across all 3 pages)
+    function getShortlistStore() {
+      try {
+        return JSON.parse(localStorage.getItem('portugal2027_shortlist') || '{}');
+      } catch (e) {
+        return {};
+      }
+    }
+
     function togglePick(cardId, btn) {
       const card = document.getElementById(cardId);
       const isPicked = card.classList.toggle('is-picked');
       btn.classList.toggle('picked', isPicked);
-      btn.textContent = isPicked ? '♥ Shortlisted' : '♡ Shortlist';
-      localStorage.setItem(cardId, isPicked ? '1' : '0');
+      btn.textContent = isPicked ? '♥ Shortlisted' : btn.dataset.defaultText || '♡ Shortlist';
+
+      const store = getShortlistStore();
+      if (isPicked) {
+        store[cardId] = {
+          category: card.dataset.category || 'other',
+          label: card.dataset.label || card.querySelector('h3').textContent.trim()
+        };
+      } else {
+        delete store[cardId];
+      }
+      localStorage.setItem('portugal2027_shortlist', JSON.stringify(store));
+      renderShortlistSummary();
+    }
+
+    function renderShortlistSummary() {
+      const store = getShortlistStore();
+      const buckets = { flights: [], trains: [], lisbon: [], porto: [] };
+
+      Object.values(store).forEach(item => {
+        if (buckets[item.category]) {
+          buckets[item.category].push(item.label);
+        }
+      });
+
+      Object.keys(buckets).forEach(cat => {
+        const ul = document.getElementById('summary-' + cat);
+        if (!ul) return;
+        if (buckets[cat].length === 0) {
+          ul.innerHTML = '<li class="empty-msg">None shortlisted yet</li>';
+        } else {
+          ul.innerHTML = buckets[cat].map(text => `<li>♥ ${text}</li>`).join('');
+        }
+      });
+    }
+
+    function copyShortlist() {
+      const store = getShortlistStore();
+      const buckets = { flights: [], trains: [], lisbon: [], porto: [] };
+      Object.values(store).forEach(item => {
+        if (buckets[item.category]) buckets[item.category].push(item.label);
+      });
+
+      const lines = [
+        '🇵🇹 My Portugal 2027 Shortlist:',
+        `• Flight: ${buckets.flights.join(' OR ') || 'Undecided'}`,
+        `• Train: ${buckets.trains.join(' OR ') || 'Undecided'}`,
+        `• Lisbon Stay: ${buckets.lisbon.join(' OR ') || 'Undecided'}`,
+        `• Porto Stay: ${buckets.porto.join(' OR ') || 'Undecided'}`
+      ];
+
+      navigator.clipboard.writeText(lines.join('\n')).then(() => {
+        const btn = document.getElementById('copy-shortlist-btn');
+        btn.textContent = 'Copied! ✓';
+        setTimeout(() => { btn.textContent = 'Copy Picks to Share'; }, 2000);
+      });
     }
 
     // Interactive Flight Route Hover / Tap Controls
@@ -504,30 +636,27 @@
       }
     }
 
-    function highlightRoute(opt) {
-      if (!lockedRoute) applyRouteState(opt);
-    }
-
-    function resetRoutes() {
-      if (!lockedRoute) applyRouteState(null);
-    }
-
+    function highlightRoute(opt) { if (!lockedRoute) applyRouteState(opt); }
+    function resetRoutes() { if (!lockedRoute) applyRouteState(null); }
     function toggleRouteLock(opt) {
       lockedRoute = (lockedRoute === opt) ? null : opt;
       applyRouteState(lockedRoute);
     }
 
     window.addEventListener('DOMContentLoaded', () => {
+      const store = getShortlistStore();
       document.querySelectorAll('.option-card[id]').forEach(card => {
-        if (localStorage.getItem(card.id) === '1') {
+        const btn = card.querySelector('.vote-btn');
+        if (btn) btn.dataset.defaultText = btn.textContent;
+        if (store[card.id]) {
           card.classList.add('is-picked');
-          const btn = card.querySelector('.vote-btn');
           if (btn) {
             btn.classList.add('picked');
             btn.textContent = '♥ Shortlisted';
           }
         }
       });
+      renderShortlistSummary();
     });
   </script>
 </body>
