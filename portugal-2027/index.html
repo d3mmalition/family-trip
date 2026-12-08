@@ -20,7 +20,18 @@
       box-shadow: 0 10px 30px rgba(29, 78, 137, 0.14);
       margin: 0.75rem 0 2.5rem;
     }
+    .grid-2x2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.35rem;
+      margin-bottom: 1.75rem;
+    }
 
+    @media (max-width: 720px) {
+      .grid-2x2 {
+        grid-template-columns: 1fr;
+      }
+    }
     .flight-map-header {
       background: var(--azulejo);
       color: #FFFFFF;
@@ -118,7 +129,7 @@
     <div class="decision-banner">
       <div>
         <strong>Dinner Table Action Items:</strong>
-        <span style="font-size: 0.9rem; color: var(--text-muted);">Tap <strong>"♡ Shortlist"</strong> on your favorites—your summary updates automatically at the bottom.</span>
+        <span style="font-size: 0.9rem; color: var(--text-muted);">Tap <strong>"♡ Shortlist"</strong> on your favorites, your summary updates automatically at the bottom.</span>
       </div>
       <div class="decision-pills">
         <span class="pill">1. Outbound to Porto</span>
@@ -151,7 +162,7 @@
             <span class="feature-pill">UA 2673 → UA 144</span>
           </div>
           <p class="card-body-text">
-            Shortest total travel time with a comfortable <strong>3 hr 54 min layover in Newark (EWR)</strong>—plenty of buffer for dinner at the terminal with the kids without an all-day airport wait.
+            Shortest total travel time with a comfortable <strong>3 hr 54 min layover in Newark (EWR)</strong> which is enough of a buffer for checking our bags and grabbing dinner.
           </p>
         </div>
         <div class="card-actions">
@@ -160,7 +171,7 @@
         </div>
       </div>
 
-      <!-- OUTBOUND OPTION 2: 10:09 AM (9 HR LAYOVER TO EXPLORE/TIRE KIDS OUT) -->
+      <!-- OUTBOUND OPTION 2: 10:09 AM (9 HR LAYOVER TO EXPLORE/TIRE KIDS OUT- WHO LET THE KIDS OUT) -->
       <div class="option-card alt" id="out-opt-2"
            data-category="outbound"
            data-label="Opt 2: United 10:09 AM – 9:30 AM⁺¹ (9h 16m EWR • $389/$509)"
@@ -177,7 +188,7 @@
             <span class="feature-pill">UA 1144 → UA 144</span>
           </div>
           <p class="card-body-text">
-            Lands in Newark at 12:29 PM with a <strong>9 hr 16 min layover</strong> before the 9:45 PM flight to Porto—gives us an afternoon to leave the airport, grab food, and tire the kids out before the overnight flight. <em>($389 Basic / $509 Economy w/ checked bag &amp; seats).</em>
+            Lands in Newark at 12:29 PM with a <strong>9 hr 16 min layover</strong> before the 9:45 PM flight to Porto this gives us an afternoon to leave the airport if you're insane. <em>($389 Basic / $509 Economy w/ checked bag &amp; seats).</em>
           </p>
         </div>
         <div class="card-actions">
@@ -203,7 +214,7 @@
             <span class="feature-pill">Early Wake-Up</span>
           </div>
           <p class="card-body-text">
-            Early morning departure out of JAX with nearly <strong>13 hours in Newark/NYC</strong> before the 9:45 PM transatlantic leg. Very long travel day with young kids unless we specifically want a full day in NY/NJ.
+            Early morning departure out of JAX with nearly <strong>13 hours in Newark/NYC</strong> before the 9:45 PM transatlantic leg. Very long travel day.
           </p>
         </div>
         <div class="card-actions">
@@ -375,7 +386,7 @@
               <span class="feature-pill">Intercity</span>
               <span class="feature-pill">Oriente 1:52 PM</span>
             </div>
-            <p class="card-body-text">Easy morning packing with three kids, grab snacks for the train, and arrive at Santa Apolónia at 2:00 PM close to hotel check-in.</p>
+            <p class="card-body-text">Easy morning packing, grab snacks for the train, and arrive at Santa Apolónia at 2:00 PM close to hotel check-in.</p>
           </div>
           <div class="card-actions">
             <button class="vote-btn" style="width: 100%;" onclick="togglePick('train-1036', this)">♡ Shortlist 10:36 AM</button>
@@ -413,7 +424,7 @@
               <span class="feature-pill">Alfa Pendular</span>
               <span class="feature-pill">4:30 PM Arrival</span>
             </div>
-            <p class="card-body-text">Enjoy one last leisurely lunch in Porto, let younger kids nap on the afternoon ride, and arrive in Lisbon at 4:30 PM.</p>
+            <p class="card-body-text">Enjoy one last leisurely lunch in Porto, nap on the afternoon ride, and arrive in Lisbon at 4:30 PM.</p>
           </div>
           <div class="card-actions">
             <button class="vote-btn" style="width: 100%;" onclick="togglePick('train-1331', this)">♡ Shortlist 1:31 PM</button>
@@ -425,20 +436,20 @@
 
     <!-- ==================== 3. RETURN FLIGHTS: LISBON (LIS) -> JAX ==================== -->
     <div class="section-header">
-      <h2>Return Flights: Lisbon (LIS) → Jacksonville (JAX) • Sat Mar 20 vs. Sun Mar 21</h2>
+      <h2>Return Flights: Lisbon (LIS) → Jacksonville (JAX) • Sat Mar 20 / Sun Mar 21</h2>
       <p>Comparing Saturday vs. Sunday return options. <em>Note: Returning Monday, Mar 22 drops fares to ~$578 if dates are flexible.</em></p>
     </div>
 
-    <div class="grid-2">
-      <!-- RETURN OPTION 1: SUNDAY VIA BOSTON (RECOMMENDED) -->
+    <div class="grid-2x2">
+      <!-- RETURN OPTION 1: SUNDAY VIA BOSTON (MYPREF) -->
       <div class="option-card" id="ret-opt-1"
            data-category="returns"
-           data-label="Ret 1: Sun Mar 21 TAP/JetBlue via BOS (10:55 AM – 9:36 PM • $788)"
+           data-label="Ret 1: Sun Mar 21 JetBlue via BOS (10:55 AM – 9:36 PM • $788)"
            onmouseenter="highlightRoute('ret')"
            onmouseleave="resetRoutes()">
         <div>
           <div class="card-top">
-            <h3>Option 1: Sun Mar 21 • TAP + JetBlue (BOS)</h3>
+            <h3>Option 1: Sun Mar 21 • JetBlue (BOS)</h3>
             <span class="tag">Top Pick • Single Ticket</span>
           </div>
           <div class="option-meta">10:55 AM – 9:36 PM (14 hr 41 min) • $788</div>
@@ -464,7 +475,7 @@
            onmouseleave="resetRoutes()">
         <div>
           <div class="card-top">
-            <h3>Option 2: Sat Mar 20 • TAP + JetBlue (BOS)</h3>
+            <h3>Option 2: Sat Mar 20 • JetBlue (BOS)</h3>
             <span class="tag terracotta">Saturday • Self-Transfer</span>
           </div>
           <div class="option-meta">11:55 AM – 9:36 PM (13 hr 41 min) • $911</div>
@@ -554,9 +565,10 @@
       <div class="card">
         <h3 style="margin-bottom: 0.75rem;">Must-Pack Items</h3>
         <ul class="clean-list">
-          <li><strong>Grippy Walking Shoes:</strong> Both cities have steep limestone sidewalks (<em>calçada</em>) that get slick when damp.</li>
+          <li><strong>Good Walking Shoes:</strong> Both cities have steep limestone sidewalks (<em>calçada</em>) that get slick when damp.</li>
           <li><strong>Layers + Rain Shell:</strong> Light sweaters, tees, and a packable waterproof jacket for everyone.</li>
           <li><strong>Adapters:</strong> European <strong>Type C or Type F</strong> (two round prongs).</li>
+          <li><strong>Travel Phone Plan:</strong> Consider downloading Roamless for inexpensive wifi access for the week or pay-as-you-go.</li>
         </ul>
       </div>
     </div>
@@ -575,7 +587,7 @@
         </div>
         <ul class="clean-list" style="margin-bottom: 1rem;">
           <li><strong>Passport Validity:</strong> Both US and UK passports must be valid for at least <strong>3 months beyond our departure date</strong> from Europe (and issued within the last 10 years).</li>
-          <li><strong>EES Border Check (Active):</strong> Portugal uses the EU's digital Entry/Exit System—expect a quick photo &amp; fingerprint scan at Porto (OPO) arrival instead of a manual stamp.</li>
+          <li><strong>EES Border Check (Active):</strong> Portugal uses the EU's digital Entry/Exit System, expect a photo &amp; fingerprint scan at Porto (OPO) arrival instead of a manual stamp.</li>
           <li><strong>ETIAS Pre-Travel Check:</strong> Not yet active for applications, though the EU plans to launch it in 2027 (~€20 online; free under 18 &amp; over 70). We will check the official portal 1–2 months before flying.</li>
         </ul>
         <div class="card-actions">
@@ -589,7 +601,7 @@
           <span class="tag terracotta">Save Offline</span>
         </div>
         <ul class="clean-list" style="margin-bottom: 1rem;">
-          <li><strong>Portugal Emergency Number:</strong> Call <strong>112</strong> (Police, Fire, and Ambulance—English operators available).</li>
+          <li><strong>Portugal Emergency Number:</strong> Call <strong>112</strong> (Police, Fire, and Ambulance: English operators available).</li>
           <li><strong>U.S. Embassy (Lisbon):</strong> Av. das Forças Armadas • Phone: <code>+351 21-727-3300</code></li>
           <li><strong>UK Embassy (Lisbon):</strong> Rua de São Bernardo 33 • Phone: <code>+351 21-392-4000</code></li>
           <li><strong>Shared Drive Folder:</strong> Upload passport scans, travel insurance, and private Airbnb/hotel booking codes here rather than on the public site.</li>
