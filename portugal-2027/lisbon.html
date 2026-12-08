@@ -14,9 +14,9 @@
   <div class="tile-border"></div>
 
   <header class="hero">
-    <div class="hero-badge">Portugal • Days 1–5</div>
-    <h1>Lisbon</h1>
-    <p>Seven hills, yellow trams, tiled facades, and coastal pastries.</p>
+    <div class="hero-badge">Portugal • Days 1–5 (4 Nights)</div>
+    <h1>Lisbon Options</h1>
+    <p>Compare our 3 stay contenders and pick which timed tickets we should lock in first.</p>
   </header>
 
   <nav class="tab-bar">
@@ -27,106 +27,172 @@
   </nav>
 
   <main class="container">
-    <div class="city-banner">
-      <img src="https://images.unsplash.com/photo-1513735492246-483525079686?auto=format&fit=crop&w=1400&q=80" alt="Historic yellow tram in Lisbon" />
-      <div class="city-banner-body">
-        <h2 style="font-family: 'Playfair Display', serif; color: var(--azulejo-dark); font-size: 1.75rem;">Lisbon Stays &amp; Activities</h2>
-        <p style="color: var(--text-muted); font-size: 0.95rem;">Review our top accommodation contenders and decide which timed tickets we want to pre-book.</p>
-      </div>
-    </div>
 
+    <!-- HOTEL / STAY CONTENDERS -->
     <div class="section-header">
       <h2>Where to Stay in Lisbon (3 Contenders)</h2>
-      <p>Swap in the exact links and nightly rates we are comparing.</p>
+      <p>Tap <strong>"♡ Shortlist"</strong> on your favorite stay while we compare at dinner.</p>
     </div>
 
     <div class="grid-3">
-      <div class="option-card">
-        <div>
-          <div class="card-top">
-            <h3>Option 1: Baixa / Chiado</h3>
-            <span class="tag">Walkable Hub</span>
+      <!-- Option 1 -->
+      <div class="option-card has-photo" id="lisbon-stay-1">
+        <img class="option-photo" src="https://images.unsplash.com/photo-1585208798174-6cedd86e019a?auto=format&fit=crop&w=800&q=80" alt="Baixa Chiado Lisbon street" />
+        <div class="option-content">
+          <div>
+            <div class="card-top">
+              <h3>Option 1: Baixa / Chiado</h3>
+              <span class="tag">Best Location</span>
+            </div>
+            <div class="option-meta">[Hotel / Airbnb Name] • ~$XXX/night</div>
+            <div class="feature-pills">
+              <span class="feature-pill">Flat &amp; Walkable</span>
+              <span class="feature-pill">Near Sintra Train</span>
+              <span class="feature-pill">Great Dining</span>
+            </div>
+            <p class="card-body-text">Right in the flat historic core between Alfama and Bairro Alto. Easiest base for walking to dinner and catching the Rossio train to Sintra.</p>
           </div>
-          <div class="option-meta">[Hotel / Apartment Name] • $$</div>
-          <p class="card-body-text">Flat, central neighborhood right between Alfama and Bairro Alto. Easiest base for walking to restaurants and catching the Sintra train at Rossio.</p>
+          <div class="card-actions">
+            <a href="#" class="btn outline" target="_blank">View Listing →</a>
+            <button class="vote-btn" onclick="togglePick('lisbon-stay-1', this)">♡ Shortlist</button>
+          </div>
         </div>
-        <a href="#" class="btn outline" target="_blank">View Property Link →</a>
       </div>
 
-      <div class="option-card">
-        <div>
-          <div class="card-top">
-            <h3>Option 2: Avenida da Liberdade</h3>
-            <span class="tag">Modern &amp; Easy Access</span>
+      <!-- Option 2 -->
+      <div class="option-card has-photo" id="lisbon-stay-2">
+        <img class="option-photo" src="https://images.unsplash.com/photo-1555881400-74d7acaacd8b?auto=format&fit=crop&w=800&q=80" alt="Avenida da Liberdade Lisbon" />
+        <div class="option-content">
+          <div>
+            <div class="card-top">
+              <h3>Option 2: Av. da Liberdade</h3>
+              <span class="tag">Easiest Access</span>
+            </div>
+            <div class="option-meta">[Hotel / Airbnb Name] • ~$XXX/night</div>
+            <div class="feature-pills">
+              <span class="feature-pill">Elevators</span>
+              <span class="feature-pill">Easy Uber Drop-off</span>
+              <span class="feature-pill">Larger Rooms</span>
+            </div>
+            <p class="card-body-text">Wide tree-lined boulevard with modern hotels, full elevator access, and zero steep cobblestone climbs with luggage.</p>
           </div>
-          <div class="option-meta">[Hotel / Apartment Name] • $$$</div>
-          <p class="card-body-text">Wide tree-lined boulevard with larger modern hotels, elevator access, and easy taxi/Uber drop-offs right at the front door.</p>
+          <div class="card-actions">
+            <a href="#" class="btn outline" target="_blank">View Listing →</a>
+            <button class="vote-btn" onclick="togglePick('lisbon-stay-2', this)">♡ Shortlist</button>
+          </div>
         </div>
-        <a href="#" class="btn outline" target="_blank">View Property Link →</a>
       </div>
 
-      <div class="option-card">
-        <div>
-          <div class="card-top">
-            <h3>Option 3: Príncipe Real</h3>
-            <span class="tag">Boutique &amp; Scenic</span>
+      <!-- Option 3 -->
+      <div class="option-card has-photo" id="lisbon-stay-3">
+        <img class="option-photo" src="https://images.unsplash.com/photo-1513735492246-483525079686?auto=format&fit=crop&w=800&q=80" alt="Principe Real Lisbon" />
+        <div class="option-content">
+          <div>
+            <div class="card-top">
+              <h3>Option 3: Príncipe Real</h3>
+              <span class="tag">Scenic &amp; Quiet</span>
+            </div>
+            <div class="option-meta">[Hotel / Airbnb Name] • ~$XXX/night</div>
+            <div class="feature-pills">
+              <span class="feature-pill">Garden Views</span>
+              <span class="feature-pill">Boutique Vibe</span>
+              <span class="feature-pill">Hilly Walk</span>
+            </div>
+            <p class="card-body-text">Charming hilltop neighborhood with leafy plazas and amazing family dinner spots—gorgeous views, though steeper walking.</p>
           </div>
-          <div class="option-meta">[Hotel / Apartment Name] • $$$</div>
-          <p class="card-body-text">Charming hilltop neighborhood with garden viewpoints, quiet residential streets, and great family dinner spots—a bit hillier on foot.</p>
+          <div class="card-actions">
+            <a href="#" class="btn outline" target="_blank">View Listing →</a>
+            <button class="vote-btn" onclick="togglePick('lisbon-stay-3', this)">♡ Shortlist</button>
+          </div>
         </div>
-        <a href="#" class="btn outline" target="_blank">View Property Link →</a>
       </div>
     </div>
 
+    <!-- THINGS TO DO -->
     <div class="section-header">
       <h2>Things to Do in Lisbon</h2>
-      <p>Split into tickets we need to lock in early vs. flexible neighborhood exploring.</p>
+      <p>Let's decide which timed-entry tickets to book right after flights &amp; hotels.</p>
     </div>
 
     <div class="grid-2">
       <div class="card">
-        <h3 style="margin-bottom: 0.75rem;">Must-Book Ahead (Timed Tickets)</h3>
+        <h3 style="margin-bottom: 0.75rem;">Book Ahead (Timed Tickets)</h3>
         <div class="activity-item">
           <div class="activity-title">
             <span>Sintra Day Trip (Pena Palace)</span>
-            <span class="tag terracotta">Book Early</span>
+            <span class="tag terracotta">Full Day • ~$20</span>
           </div>
-          <div class="activity-desc">40-min train from Rossio. Pena Palace uses strict 30-minute entry slots that sell out weeks ahead.</div>
+          <div class="activity-desc">40-min commuter train from Rossio. Pena Palace uses strict 30-min entry windows that sell out early.</div>
         </div>
         <div class="activity-item">
           <div class="activity-title">
             <span>Jerónimos Monastery (Belém)</span>
-            <span class="tag terracotta">Book Early</span>
+            <span class="tag terracotta">2 Hours • ~$15</span>
           </div>
-          <div class="activity-desc">Stunning Manueline architecture; pre-booked tickets skip a massive ticket-booth line.</div>
+          <div class="activity-desc">Iconic 16th-century limestone cloisters; pre-booked timed entry skips a massive ticket line.</div>
         </div>
         <div class="activity-item">
           <div class="activity-title">
             <span>Castelo de São Jorge</span>
-            <span class="tag">Buy Online</span>
+            <span class="tag">2 Hours • ~$16</span>
           </div>
-          <div class="activity-desc">Moorish hilltop castle with the best panoramic views over Lisbon's terracotta roofs.</div>
+          <div class="activity-desc">Moorish hilltop fortress overlooking Alfama and the Tagus River—best views in the city.</div>
         </div>
       </div>
 
       <div class="card">
-        <h3 style="margin-bottom: 0.75rem;">Flexible / No Reservation Needed</h3>
+        <h3 style="margin-bottom: 0.75rem;">Flexible / Decide on the Fly</h3>
         <div class="activity-item">
-          <div class="activity-title"><span>Alfama &amp; Miradouros</span></div>
-          <div class="activity-desc">Wander the oldest quarter and stop at Santa Luzia and Portas do Sol viewpoints.</div>
+          <div class="activity-title">
+            <span>Alfama &amp; Miradouros Walk</span>
+            <span class="tag">Free</span>
+          </div>
+          <div class="activity-desc">Wander Lisbon's oldest hillside quarter and stop at Santa Luzia and Portas do Sol viewpoints.</div>
         </div>
         <div class="activity-item">
-          <div class="activity-title"><span>Pastéis de Belém &amp; Waterfront</span></div>
-          <div class="activity-desc">Walk along the Tagus River to Belém Tower and grab warm custard tarts from the 1837 bakery.</div>
+          <div class="activity-title">
+            <span>Belém Waterfront &amp; Pastéis de Belém</span>
+            <span class="tag">Half Day</span>
+          </div>
+          <div class="activity-desc">Walk past Belém Tower and Monument to the Discoveries, then grab warm custard tarts from the 1837 bakery.</div>
         </div>
         <div class="activity-item">
-          <div class="activity-title"><span>Time Out Market / Baixa Stroll</span></div>
-          <div class="activity-desc">Great casual lunch spot where everyone in the family can pick a different Portuguese dish.</div>
+          <div class="activity-title">
+            <span>Time Out Market Lunch</span>
+            <span class="tag">Casual Meal</span>
+          </div>
+          <div class="activity-desc">Easy group lunch spot where everyone can order from different top Lisbon chefs under one roof.</div>
         </div>
       </div>
     </div>
+
   </main>
 
   <footer>Portugal 2027 • Family Trip Hub</footer>
+
+  <script>
+    // Saves each family member's dinner shortlist on their own phone
+    function togglePick(cardId, btn) {
+      const card = document.getElementById(cardId);
+      const isPicked = card.classList.toggle('is-picked');
+      btn.classList.toggle('picked', isPicked);
+      btn.textContent = isPicked ? '♥ Shortlisted' : '♡ Shortlist';
+      localStorage.setItem(cardId, isPicked ? '1' : '0');
+    }
+
+    // Restore picks on page reload
+    window.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.option-card[id]').forEach(card => {
+        if (localStorage.getItem(card.id) === '1') {
+          card.classList.add('is-picked');
+          const btn = card.querySelector('.vote-btn');
+          if (btn) {
+            btn.classList.add('picked');
+            btn.textContent = '♥ Shortlisted';
+          }
+        }
+      });
+    });
+  </script>
 </body>
 </html>
