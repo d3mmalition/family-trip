@@ -380,3 +380,80 @@ footer {
   border-color: var(--terracotta);
   box-shadow: 0 6px 24px rgba(200, 90, 50, 0.18);
 }
+/* Flight Route Mini-Map Card */
+.flight-map-card {
+  background: var(--card-bg);
+  border: 2.5px solid var(--azulejo);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 28px rgba(29, 78, 137, 0.14);
+  margin: 0.5rem 0 2.25rem;
+}
+
+.flight-map-header {
+  background: var(--azulejo);
+  color: #FFFFFF;
+  padding: 0.85rem 1.35rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.flight-map-header h3 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.15rem;
+  color: #FFFFFF;
+  margin: 0;
+}
+
+.map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.legend-line.solid {
+  width: 22px;
+  height: 3px;
+  background: #FF8C61;
+  border-radius: 2px;
+}
+
+.legend-line.dashed {
+  width: 22px;
+  height: 0;
+  border-top: 3px dashed #CBD5E1;
+}
+
+#flight-map {
+  height: 320px;
+  width: 100%;
+  z-index: 1;
+}
+
+.airport-pin {
+  background: var(--azulejo-dark);
+  color: #FFFFFF;
+  border: 2px solid #FFFFFF;
+  border-radius: 999px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+  white-space: nowrap;
+}
+
+.airport-pin.dest {
+  background: var(--terracotta);
+}

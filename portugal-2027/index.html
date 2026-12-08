@@ -8,6 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <!-- Leaflet Map CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <link rel="stylesheet" href="../assets/style.css" />
 </head>
 <body>
@@ -16,7 +18,7 @@
   <header class="hero">
     <div class="hero-badge">Portugal • March 2027</div>
     <h1>Lisbon &amp; Porto</h1>
-    <p>Target Window: March 11–21 • Jacksonville (JAX) → Atlanta (ATL) → Lisbon → Porto</p>
+    <p>Target Window: March 10–21 • Jacksonville (JAX) → Lisbon (LIS) → Porto (OPO)</p>
   </header>
 
   <nav class="tab-bar">
@@ -30,63 +32,99 @@
     <div class="decision-banner">
       <div>
         <strong>Dinner Table Action Items:</strong>
-        <span style="font-size: 0.9rem; color: var(--text-muted);">Narrow down our top choices so we can lock in bookings.</span>
+        <span style="font-size: 0.9rem; color: var(--text-muted);">Tap <strong>"♡ Shortlist"</strong> on your top flight &amp; train choices to compare.</span>
       </div>
       <div class="decision-pills">
-        <span class="pill">1. Pick Flight Dates</span>
+        <span class="pill">1. Pick Outbound Flight</span>
         <span class="pill">2. Vote on Stays</span>
         <span class="pill">3. Pick Train Window</span>
       </div>
     </div>
 
+    <!-- ==================== OUTBOUND FLIGHT OPTIONS ==================== -->
     <div class="section-header">
-      <h2>Flight Path Options</h2>
-      <p>Comparing routes from Jacksonville (JAX) via Atlanta (ATL) into Lisbon, returning from Porto (OPO).</p>
+      <h2>Outbound Flight Options: Jacksonville (JAX) → Lisbon (LIS)</h2>
+      <p>One-way economy pricing shown below (we will pair with our return flight from Porto or Lisbon).</p>
     </div>
 
     <div class="grid-2">
-      <div class="option-card">
+      <!-- OPTION 1: UNITED / LUFTHANSA -->
+      <div class="option-card" id="flight-opt-1">
         <div>
           <div class="card-top">
-            <h3>Option A: Open-Jaw (In LIS / Out OPO)</h3>
-            <span class="tag">Recommended</span>
+            <h3>Option 1: United / Lufthansa (via IAD)</h3>
+            <span class="tag">Top Contender</span>
           </div>
-          <div class="option-meta">Mar 11 – Mar 21 (TBD) • Multi-City Ticket</div>
+          <div class="option-meta">7:26 PM – 10:20 AM⁺¹ (9 hr 54 min) • $611–$731</div>
+          <div class="feature-pills">
+            <span class="feature-pill">1 Stop: 1 hr 9 min IAD</span>
+            <span class="feature-pill">Runs Mar 10, 11 &amp; 12</span>
+          </div>
           <p class="card-body-text">
-            Fly <strong>JAX → ATL → Lisbon (LIS)</strong> outbound, take the train north to Porto mid-trip, and fly home directly from <strong>Porto (OPO) → ATL/JFK → JAX</strong> without backtracking.
+            Overnight connection through <strong>Washington Dulles (IAD)</strong> with a comfortable 69-minute layover. <strong>Date flexibility:</strong> This exact flight schedule runs on <strong>March 10, 11, and 12</strong> at the same time if we want to shift our departure day.
           </p>
+          <ul class="clean-list" style="margin-bottom: 1rem;">
+            <li><strong>Basic Economy ($611):</strong> 1 free carry-on; seat selection &amp; 1st checked bag ($90) cost extra.</li>
+            <li><strong>Standard Economy ($731):</strong> Includes <strong>free seat selection</strong>, <strong>1st checked bag free</strong>, and free ticket changes (best value if checking a bag or sitting together).</li>
+          </ul>
         </div>
-        <ul class="clean-list">
-          <li><strong>Pros:</strong> Saves ~3.5 hours of return train travel to Lisbon on departure day.</li>
-          <li><strong>Check:</strong> Compare multi-city fare vs. round-trip Lisbon fare.</li>
-        </ul>
+        <div class="card-actions">
+          <button class="vote-btn" style="width: 100%;" onclick="togglePick('flight-opt-1', this)">♡ Shortlist Option 1</button>
+        </div>
       </div>
 
-      <div class="option-card alt">
+      <!-- OPTION 2: AMERICAN AIRLINES BACKUP -->
+      <div class="option-card alt" id="flight-opt-2">
         <div>
           <div class="card-top">
-            <h3>Option B: Round-Trip Lisbon (In &amp; Out LIS)</h3>
+            <h3>Option 2: American Airlines (via PHL)</h3>
             <span class="tag terracotta">Backup Option</span>
           </div>
-          <div class="option-meta">Mar 11 – Mar 21 (TBD) • Round-Trip Ticket</div>
+          <div class="option-meta">6:12 PM – 8:55 AM⁺¹ (9 hr 43 min) • From $412</div>
+          <div class="feature-pills">
+            <span class="feature-pill">1 Stop: 36 min PHL</span>
+            <span class="feature-pill">Lowest Fare</span>
+          </div>
           <p class="card-body-text">
-            Fly round-trip into and out of <strong>Lisbon (LIS)</strong>. Requires taking the morning train back from Porto to Lisbon on departure day (or staying the final night near LIS airport).
+            Cheapest one-way option connecting through <strong>Philadelphia (PHL)</strong> and landing earlier in Lisbon (8:55 AM), giving us an extra ~90 minutes on Day 1.
           </p>
+          <ul class="clean-list" style="margin-bottom: 1rem;">
+            <li><strong>Pros:</strong> Saves ~$200–$319 per person over United; earliest arrival into Lisbon.</li>
+            <li><strong>Watchout:</strong> Very tight <strong>36-minute layover in PHL</strong>—little buffer if the JAX flight is delayed, and check bag/seat fees before booking.</li>
+          </ul>
         </div>
-        <ul class="clean-list">
-          <li><strong>Pros:</strong> Sometimes offers more flight times or slightly lower fares on Delta/TAP.</li>
-          <li><strong>Cons:</strong> Extra travel leg at the end of the trip.</li>
-        </ul>
+        <div class="card-actions">
+          <button class="vote-btn" style="width: 100%;" onclick="togglePick('flight-opt-2', this)">♡ Shortlist Option 2</button>
+        </div>
       </div>
     </div>
 
+    <!-- ==================== VISUAL FLIGHT PATH MINI-MAP ==================== -->
+    <div class="flight-map-card">
+      <div class="flight-map-header">
+        <h3>Transatlantic Flight Path Preview</h3>
+        <div class="map-legend">
+          <div class="legend-item">
+            <span class="legend-line solid"></span>
+            <span>Option 1: United / Lufthansa (JAX → IAD → LIS)</span>
+          </div>
+          <div class="legend-item">
+            <span class="legend-line dashed"></span>
+            <span>Option 2: American (JAX → PHL → LIS)</span>
+          </div>
+        </div>
+      </div>
+      <div id="flight-map" aria-label="Interactive map showing flight routes from Jacksonville to Lisbon via Washington Dulles and Philadelphia"></div>
+    </div>
+
+    <!-- ==================== TRAIN OPTIONS ==================== -->
     <div class="section-header">
       <h2>Lisbon → Porto Train Windows</h2>
-      <p>High-speed <strong>Alfa Pendular</strong> train (~2 hr 45 min). Let's pick our preferred time of day.</p>
+      <p>High-speed <strong>Alfa Pendular</strong> train (~2 hr 45 min). Let's pick our preferred departure window.</p>
     </div>
 
     <div class="grid-3">
-      <div class="option-card">
+      <div class="option-card" id="train-opt-1">
         <div>
           <div class="card-top">
             <h3>Morning Train</h3>
@@ -94,9 +132,12 @@
           </div>
           <p class="card-body-text">Arrive in Porto around 12:30 PM. Drop bags at our stay and have a full afternoon to walk the Ribeira riverfront.</p>
         </div>
+        <div class="card-actions">
+          <button class="vote-btn" style="width: 100%;" onclick="togglePick('train-opt-1', this)">♡ Shortlist</button>
+        </div>
       </div>
 
-      <div class="option-card">
+      <div class="option-card" id="train-opt-2">
         <div>
           <div class="card-top">
             <h3>Midday Train</h3>
@@ -104,9 +145,12 @@
           </div>
           <p class="card-body-text">Relaxed breakfast and checkout in Lisbon, grab lunch to bring onboard, and arrive in Porto right at 3:30 PM check-in time.</p>
         </div>
+        <div class="card-actions">
+          <button class="vote-btn" style="width: 100%;" onclick="togglePick('train-opt-2', this)">♡ Shortlist</button>
+        </div>
       </div>
 
-      <div class="option-card">
+      <div class="option-card" id="train-opt-3">
         <div>
           <div class="card-top">
             <h3>Late Afternoon Train</h3>
@@ -114,9 +158,13 @@
           </div>
           <p class="card-body-text">Gives us one more full morning and lunch in Lisbon, arriving in Porto just in time for dinner.</p>
         </div>
+        <div class="card-actions">
+          <button class="vote-btn" style="width: 100%;" onclick="togglePick('train-opt-3', this)">♡ Shortlist</button>
+        </div>
       </div>
     </div>
 
+    <!-- ==================== WEATHER & PACKING ==================== -->
     <div class="section-header">
       <h2>March Weather &amp; Packing Essentials</h2>
       <p>What to expect in early spring across both cities.</p>
@@ -144,5 +192,98 @@
   </main>
 
   <footer>Portugal 2027 • Family Trip Hub</footer>
+
+  <!-- Leaflet Map JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script>
+    // Dinner Shortlist Toggle
+    function togglePick(cardId, btn) {
+      const card = document.getElementById(cardId);
+      const isPicked = card.classList.toggle('is-picked');
+      btn.classList.toggle('picked', isPicked);
+      btn.textContent = isPicked ? '♥ Shortlisted' : '♡ Shortlist';
+      localStorage.setItem(cardId, isPicked ? '1' : '0');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.option-card[id]').forEach(card => {
+        if (localStorage.getItem(card.id) === '1') {
+          card.classList.add('is-picked');
+          const btn = card.querySelector('.vote-btn');
+          if (btn) {
+            btn.classList.add('picked');
+            btn.textContent = '♥ Shortlisted';
+          }
+        }
+      });
+
+      // Initialize Transatlantic Flight Map
+      const map = L.map('flight-map', {
+        scrollWheelZoom: false,
+        attributionControl: false
+      });
+
+      L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+        maxZoom: 10
+      }).addTo(map);
+
+      // Airport Coordinates
+      const airports = {
+        JAX: { coords: [30.4941, -81.6879], label: 'JAX • Jacksonville', info: 'Departure: 7:26 PM (United) or 6:12 PM (AA)' },
+        IAD: { coords: [38.9531, -77.4565], label: 'IAD • Washington Dulles', info: 'Option 1 Layover: 1 hr 9 min (United/Lufthansa)' },
+        PHL: { coords: [39.8729, -75.2437], label: 'PHL • Philadelphia', info: 'Option 2 Layover: 36 min (American Airlines)' },
+        LIS: { coords: [38.7742, -9.1342],  label: 'LIS • Lisbon', info: 'Arrival: 10:20 AM⁺¹ (United) or 8:55 AM⁺¹ (AA)', dest: true }
+      };
+
+      // Helper to generate a smooth curved arc between two coordinates
+      function buildArc(start, end, curveHeight = 7) {
+        const points = [];
+        const steps = 60;
+        for (let i = 0; i <= steps; i++) {
+          const t = i / steps;
+          const lat = start[0] + (end[0] - start[0]) * t + Math.sin(Math.PI * t) * curveHeight;
+          const lng = start[1] + (end[1] - start[1]) * t;
+          points.push([lat, lng]);
+        }
+        return points;
+      }
+
+      // Draw Option 2 Backup Route (JAX -> PHL -> LIS) in dashed slate
+      L.polyline(buildArc(airports.JAX.coords, airports.PHL.coords, 1.5), {
+        color: '#64748B', weight: 2.5, dashArray: '6, 6', opacity: 0.75
+      }).addTo(map);
+      L.polyline(buildArc(airports.PHL.coords, airports.LIS.coords, 8.5), {
+        color: '#64748B', weight: 2.5, dashArray: '6, 6', opacity: 0.75
+      }).addTo(map);
+
+      // Draw Option 1 Primary Route (JAX -> IAD -> LIS) in bold terracotta
+      L.polyline(buildArc(airports.JAX.coords, airports.IAD.coords, 1.2), {
+        color: '#C85A32', weight: 3.5, opacity: 0.95
+      }).addTo(map);
+      L.polyline(buildArc(airports.IAD.coords, airports.LIS.coords, 7.2), {
+        color: '#C85A32', weight: 3.5, opacity: 0.95
+      }).addTo(map);
+
+      // Add clickable airport badges
+      Object.keys(airports).forEach(code => {
+        const ap = airports[code];
+        const icon = L.divIcon({
+          className: '',
+          html: `<div class="airport-pin ${ap.dest ? 'dest' : ''}">${code}</div>`,
+          iconSize: [42, 22],
+          iconAnchor: [21, 11]
+        });
+        L.marker(ap.coords, { icon })
+          .addTo(map)
+          .bindPopup(`<strong>${ap.label}</strong><br>${ap.info}`);
+      });
+
+      // Fit map cleanly to show Florida, East Coast hubs, and Portugal
+      map.fitBounds([
+        [28.0, -84.0],
+        [45.0, -7.0]
+      ], { padding: [24, 24] });
+    });
+  </script>
 </body>
 </html>
